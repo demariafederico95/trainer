@@ -1,3 +1,7 @@
-Zone multiple per esercizio, catalogo con motivi di esclusione, 24 foto statiche aggiornate.
-TRAINER 6.4 • Pubblica tutti i file nello stesso percorso HTTPS. Al primo avvio disattiva gli attrezzi mancanti. Le preferenze esistenti vengono mantenute. Per 115 esercizi abilita tutti gli attrezzi, impegno Tutto e disattiva Solo preferiti. Le vecchie voci miste del calendario diventano Mobilità ed equilibrio.
-Pubblicare sullo stesso sito HTTPS. Profilo locale per esercizio e durata; minimo tre osservazioni valide prima di usare la previsione. Nessun dato simulato. iPhone richiede ancora ponte cardio nativo. Stime non validate clinicamente.
+TRAINER 6.5 · 135 esercizi con foto statiche
+Pubblica tutti i file nello stesso percorso HTTPS. Il profilo e i preferiti restano nel browser.
+Menu → Allenamento → seleziona la zona e il livello di coinvolgimento. Il livello complementare comprende tutti e tre i livelli. Il mix completo conta ogni esercizio una sola volta.
+Controlla gli attrezzi disponibili, inclusi panca e bottiglie. Le preferenze esistenti vengono conservate. Per il catalogo completo seleziona tutti gli attrezzi, impegno Tutto e disattiva Solo preferiti.
+Il numero del giro può essere inferiore alla richiesta se i filtri restringono il catalogo.
+Le foto e le calorie sono indicative. Nessun dato cardio simulato. Su Safari iPhone serve un ponte nativo per il cardio.
+Il backup JSON comprende le preferenze, lo storico e i profili cardiaci locali. Conservalo in modo riservato.

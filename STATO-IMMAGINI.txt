@@ -1,116 +1,136 @@
-115 foto statiche generate, indicative e non validate da un professionista.
-0: Squat — fotografia
-1: Affondi alternati — fotografia
-2: Ponte glutei — fotografia
-3: Wall Sit — fotografia
-4: Calf raises — fotografia
-5: Squat sumo — fotografia
-6: Affondi indietro — fotografia
-7: Step jack — fotografia
-8: Slanci laterali — fotografia
-9: Good morning — fotografia
-10: Squat con pausa — fotografia
-11: Marcia alta — fotografia
-12: Ponte a una gamba — fotografia
-13: Affondi laterali — fotografia
-14: Abduzioni in piedi — fotografia
-15: Sollevamento talloni seduto — fotografia
-16: Clamshell — fotografia
-17: Estensione anca — fotografia
-18: Push-ups — fotografia
-19: Push-up al muro — fotografia
-20: Push-up sulle ginocchia — fotografia
-21: Pike push-up — fotografia
-22: Cerchi delle braccia — fotografia
-23: Alzate laterali — fotografia
-24: Alzate frontali — fotografia
-25: Scapular push-up — fotografia
-26: Plank alto — fotografia
-27: Tocchi spalle — fotografia
-28: Push-up stretti — fotografia
-29: Press sopra la testa — fotografia
-30: Aperture braccia — fotografia
-31: Wall slides — fotografia
-32: Push-up inclinati — fotografia
-33: Punch alternati — fotografia
-34: Retrazioni scapolari — fotografia
-35: Rotazioni esterne — fotografia
-36: Bird dog — fotografia
-37: Superman alternato — fotografia
-38: Cat cow — fotografia
-39: Estensioni toraciche — fotografia
-40: Rematore senza pesi — fotografia
-41: Reverse snow angel — fotografia
-42: Y raise — fotografia
-43: T raise — fotografia
-44: W raise — fotografia
-45: Chin tuck — fotografia
-46: Rotazioni toraciche — fotografia
-47: Sphinx — fotografia
-48: Scapole al muro — fotografia
-49: Hip hinge — fotografia
-50: Prone cobra — fotografia
-51: Nuotatore a terra — fotografia
-52: Allungamento dorsale — fotografia
-53: Apertura toracica — fotografia
-54: Crunch addominali — fotografia
-55: Dead bug — fotografia
-56: Plank — fotografia
-57: Side plank destro — fotografia
-58: Side plank sinistro — fotografia
-59: Mountain climber — fotografia
-60: Heel taps — fotografia
-61: Bicycle crunch — fotografia
-62: Reverse crunch — fotografia
-63: Hollow hold — fotografia
-64: Leg raises — fotografia
-65: Toe taps — fotografia
-66: Plank sulle ginocchia — fotografia
-67: Bear hold — fotografia
-68: Russian twist — fotografia
-69: Crunch obliqui — fotografia
-70: Marching bridge — fotografia
-71: Plank con sollevamento gamba — fotografia
-72: Curl senza pesi — fotografia
-73: Estensioni tricipiti — fotografia
-74: Circonduzioni polsi — fotografia
-75: Mobilità caviglie — fotografia
-76: Equilibrio destro — fotografia
-77: Equilibrio sinistro — fotografia
-78: Marcia sul posto — fotografia
-79: Jumping Jacks — fotografia
-80: Rotazioni anche — fotografia
-81: Stretch polpacci — fotografia
-82: Stretch quadricipiti — fotografia
-83: Stretch tricipiti — fotografia
-84: Stretch pettorali — fotografia
-85: Mobilità collo — fotografia
-86: Camminata tallone punta — fotografia
-87: Mobilità spalle — fotografia
-88: Passi laterali — fotografia
-89: Respirazione diaframmatica — fotografia
-90: Squat alla sedia — fotografia
-91: Alzata dalla sedia — fotografia
-92: Push-up inclinato alla sedia — fotografia
-93: Estensione ginocchio da seduto — fotografia
-94: Marcia da seduto — fotografia
-95: Salto base con corda — fotografia
-96: Salto alternato con corda — fotografia
-97: Corda a ritmo lento — fotografia
-98: Corda passo laterale — fotografia
-99: Corda marcia alternata — fotografia
-100: Trazioni prone — fotografia
-101: Chin-up — fotografia
-102: Sospensione attiva — fotografia
-103: Sollevamento ginocchia alla barra — fotografia
-104: Sospensione alla barra — fotografia
-105: Rematore con elastico — fotografia
-106: Curl con elastico — fotografia
-107: Alzate laterali con elastico — fotografia
-108: Squat con elastico — fotografia
-109: Pallof press — fotografia
-110: Dip alle parallele — fotografia
-111: Tenuta in appoggio — fotografia
-112: Ginocchia al petto alle parallele — fotografia
-113: Push-up su parallele basse — fotografia
-114: L-sit raccolto — fotografia
+135 foto statiche generate, indicative e non validate da un professionista.
+0. Squat — legs, core
+1. Affondi alternati — legs, core, cardio
+2. Ponte glutei — legs, core
+3. Wall Sit — legs
+4. Calf raises — legs
+5. Squat sumo — legs, core
+6. Affondi indietro — legs, core, cardio
+7. Step jack — cardio, legs
+8. Slanci laterali — legs, mobility
+9. Good morning — legs, back_posture, core
+10. Squat con pausa — legs, core
+11. Marcia alta — cardio, legs, core
+12. Ponte a una gamba — legs, core
+13. Affondi laterali — legs, core, cardio
+14. Abduzioni in piedi — legs, mobility
+15. Sollevamento talloni seduto — legs
+16. Clamshell — legs, mobility
+17. Estensione anca — legs, back_posture, mobility
+18. Push-ups — chest_shoulders, arms, core
+19. Push-up al muro — chest_shoulders, arms
+20. Push-up sulle ginocchia — chest_shoulders, arms, core
+21. Pike push-up — chest_shoulders, arms, core
+22. Cerchi delle braccia — mobility, chest_shoulders
+23. Alzate laterali — chest_shoulders
+24. Alzate frontali — chest_shoulders
+25. Scapular push-up — chest_shoulders, back_posture, mobility
+26. Plank alto — core, chest_shoulders, arms
+27. Tocchi spalle — core, chest_shoulders, arms
+28. Push-up stretti — arms, chest_shoulders, core
+29. Press sopra la testa — chest_shoulders, arms, back_posture
+30. Aperture braccia — mobility, chest_shoulders
+31. Wall slides — mobility, chest_shoulders, back_posture
+32. Push-up inclinati — chest_shoulders, arms, core
+33. Punch alternati — cardio, chest_shoulders, core
+34. Retrazioni scapolari — back_posture, chest_shoulders, mobility
+35. Rotazioni esterne — chest_shoulders, back_posture, mobility
+36. Bird dog — back_posture, core, mobility
+37. Superman alternato — back_posture, core, legs
+38. Cat cow — mobility, back_posture, core
+39. Estensioni toraciche — mobility, back_posture
+40. Rematore senza pesi — back_posture, arms, core
+41. Reverse snow angel — back_posture, chest_shoulders, mobility
+42. Y raise — back_posture, chest_shoulders, mobility
+43. T raise — back_posture, chest_shoulders, mobility
+44. W raise — back_posture, chest_shoulders, mobility
+45. Chin tuck — back_posture, mobility
+46. Rotazioni toraciche — mobility, back_posture, core
+47. Sphinx — mobility, back_posture
+48. Scapole al muro — back_posture, mobility
+49. Hip hinge — legs, mobility, core
+50. Prone cobra — back_posture, core, mobility
+51. Nuotatore a terra — back_posture, core, legs
+52. Allungamento dorsale — mobility, back_posture
+53. Apertura toracica — mobility, back_posture
+54. Crunch addominali — core
+55. Dead bug — core
+56. Plank — core, chest_shoulders
+57. Side plank destro — core, chest_shoulders
+58. Side plank sinistro — core, chest_shoulders
+59. Mountain climber — core, cardio, legs
+60. Heel taps — core
+61. Bicycle crunch — core, cardio
+62. Reverse crunch — core
+63. Hollow hold — core
+64. Leg raises — core, legs
+65. Toe taps — core
+66. Plank sulle ginocchia — core, chest_shoulders
+67. Bear hold — core, legs, chest_shoulders
+68. Russian twist — core
+69. Crunch obliqui — core
+70. Marching bridge — legs, core, cardio
+71. Plank con sollevamento gamba — core, legs, chest_shoulders
+72. Curl senza pesi — arms
+73. Estensioni tricipiti — arms
+74. Circonduzioni polsi — mobility, arms
+75. Mobilità caviglie — mobility, legs
+76. Equilibrio destro — mobility, legs, core
+77. Equilibrio sinistro — mobility, legs, core
+78. Marcia sul posto — cardio, legs, mobility
+79. Jumping Jacks — cardio, legs, chest_shoulders
+80. Rotazioni anche — mobility, legs
+81. Stretch polpacci — mobility, legs
+82. Stretch quadricipiti — mobility, legs
+83. Stretch tricipiti — mobility, arms
+84. Stretch pettorali — mobility, chest_shoulders
+85. Mobilità collo — mobility, back_posture
+86. Camminata tallone punta — mobility, legs
+87. Mobilità spalle — mobility, chest_shoulders
+88. Passi laterali — cardio, legs
+89. Respirazione diaframmatica — mobility
+90. Squat alla sedia — legs
+91. Alzata dalla sedia — legs, cardio
+92. Push-up inclinato alla sedia — chest_shoulders, arms, core
+93. Estensione ginocchio da seduto — legs
+94. Marcia da seduto — cardio, legs
+95. Salto base con corda — cardio, legs
+96. Salto alternato con corda — cardio, legs
+97. Corda a ritmo lento — cardio, legs
+98. Corda passo laterale — cardio, legs, mobility
+99. Corda marcia alternata — cardio, legs
+100. Trazioni prone — back_posture, arms, core
+101. Chin-up — back_posture, arms, core
+102. Sospensione attiva — back_posture, chest_shoulders, arms
+103. Sollevamento ginocchia alla barra — core, arms
+104. Sospensione alla barra — arms, back_posture, chest_shoulders
+105. Rematore con elastico — back_posture, arms
+106. Curl con elastico — arms
+107. Alzate laterali con elastico — chest_shoulders, back_posture
+108. Squat con elastico — legs
+109. Pallof press — core
+110. Dip alle parallele — arms, chest_shoulders, core
+111. Tenuta in appoggio — arms, chest_shoulders, core
+112. Ginocchia al petto alle parallele — core, chest_shoulders, arms
+113. Push-up su parallele basse — chest_shoulders, arms
+114. L-sit raccolto — core, chest_shoulders, arms
+115. Pattinatore laterale — cardio, legs, mobility
+116. Corsa calciata — cardio, legs
+117. Slancio frontale alternato — mobility, legs, core
+118. Burpee senza salto — cardio, legs, core
+119. Crunch in piedi — core, cardio, legs
+120. Squat con salto — legs, cardio
+121. Calcio in quadrupedia — legs, core
+122. Abduzione sul fianco — legs, mobility
+123. Squat bulgaro — legs, mobility, core
+124. Allungamento del bambino laterale — mobility, back_posture
+125. Squat profondo in tenuta — mobility, legs
+126. Spinte in alto con elastico — chest_shoulders, arms, core
+127. Aperture con elastico — back_posture, chest_shoulders
+128. Spinte in basso per tricipiti — arms
+129. Estensioni dei tricipiti al muro — arms, core
+130. Pressione dei palmi — chest_shoulders, arms
+131. Curl a martello — arms
+132. Plank inverso — core, legs, chest_shoulders
+133. Barca a ginocchia piegate — core, mobility
+134. Flessione laterale del busto — mobility, core, back_posture
