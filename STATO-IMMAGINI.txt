@@ -1,4 +1,4 @@
-115 immagini fotografiche. Fotografie generate, non validate da un professionista.
+115 foto statiche generate, indicative e non validate da un professionista.
 0: Squat — fotografia
 1: Affondi alternati — fotografia
 2: Ponte glutei — fotografia
@@ -74,7 +74,7 @@
 72: Curl senza pesi — fotografia
 73: Estensioni tricipiti — fotografia
 74: Circonduzioni polsi — fotografia
-75: Mobilità caviglie — fotografia indicativa (posa diversa dalle istruzioni)
+75: Mobilità caviglie — fotografia
 76: Equilibrio destro — fotografia
 77: Equilibrio sinistro — fotografia
 78: Marcia sul posto — fotografia
@@ -86,8 +86,8 @@
 84: Stretch pettorali — fotografia
 85: Mobilità collo — fotografia
 86: Camminata tallone punta — fotografia
-87: Mobilità spalle — fotografia indicativa (posa diversa dalle istruzioni)
-88: Passi laterali — fotografia indicativa (posa diversa dalle istruzioni)
+87: Mobilità spalle — fotografia
+88: Passi laterali — fotografia
 89: Respirazione diaframmatica — fotografia
 90: Squat alla sedia — fotografia
 91: Alzata dalla sedia — fotografia
