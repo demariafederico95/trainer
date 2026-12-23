@@ -1,7 +1,16 @@
-TRAINER 6.6 · 155 esercizi con foto statiche
-Pubblica tutti i file nello stesso percorso HTTPS. Il profilo e i preferiti restano nel browser.
-Menu → Allenamento → seleziona la zona e il livello di coinvolgimento. Il livello complementare comprende tutti e tre i livelli. Il mix completo conta ogni esercizio una sola volta.
-Controlla gli attrezzi disponibili, inclusi panca e bottiglie. Le preferenze esistenti vengono conservate. Per il catalogo completo seleziona tutti gli attrezzi, impegno Tutto e disattiva Solo preferiti.
-Il numero del giro può essere inferiore alla richiesta se i filtri restringono il catalogo.
-Le foto e le calorie sono indicative. Nessun dato cardio simulato. Su Safari iPhone serve un ponte nativo per il cardio.
+TRAINER 6.7 · 179 esercizi con fotografie statiche
+Aggiunti 12 esercizi cardio e 12 per le braccia. Per vedere solo gli esercizi mirati, scegli la zona e imposta «Solo principale».
+
+Schermata principale
+Durata totale — scegli da 6 a 80 minuti. L’app calcola fino a 10 serie, ciascuna da 6 a 8 minuti con recuperi inclusi. Per 9, 10, 11 e 17 minuti, il tempo non divisibile in serie intere diventa recupero finale visibile nel riepilogo.
+Serie — scegli da 1 a 10 serie e leggi la durata totale. I valori salvati oltre 10 sono limitati a 10 senza modificare lo storico.
+Ogni serie comprende al massimo 12 intervalli di lavoro. Se il filtro lascia pochi esercizi, il circuito li ripropone per coprire il tempo impostato. Il menu mostra gli intervalli effettivi. Il timer esclude le pause manuali e le pause cardio. Saltare un intervallo accorcia l’allenamento.
+Menu
+• Circuito — zona, impegno, preferiti, attrezzatura e catalogo con ricerca per nome. «Nuovo mix» cambia gli esercizi. «Usa circuito» torna al timer senza avviarlo.
+• Timer e BPM — lavoro e recupero preferiti, audio, schermo, obiettivo, peso e fascia cardio. Il recupero si distribuisce fra gli esercizi. In modalità adattiva, un recupero più lungo può ridurre il lavoro successivo nella stessa serie. I tempi di lavoro ridotti non alimentano l’apprendimento.
+• Diario — calendario, statistiche, storico ed esportazione.
+
+Pubblica tutti i file nello stesso percorso HTTPS. Profilo e preferiti restano nel browser.
+Per il catalogo completo seleziona tutti gli attrezzi, impegno Tutti e disattiva Solo preferiti. Prima di allenarti scegli solo gli attrezzi che hai a disposizione.
+Le foto generate e le calorie sono indicative. Nessun dato cardio simulato. Su Safari iPhone serve un ponte nativo per il cardio.
 Il backup JSON comprende le preferenze, lo storico e i profili cardiaci locali. Conservalo in modo riservato.

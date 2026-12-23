@@ -1,4 +1,4 @@
-155 foto statiche generate, indicative e non validate da un professionista.
+179 foto statiche generate, indicative e non validate da un professionista.
 0. Squat — legs, core
 1. Affondi alternati — legs, core, cardio
 2. Ponte glutei — legs, core
@@ -154,3 +154,27 @@
 152. Stretch glutei a quattro — mobility, legs
 153. Torsione da seduto — mobility, back_posture, core
 154. Crunch verso i piedi — core
+155. Tocchi di tallone in avanti — cardio, legs
+156. Passo incrociato laterale — cardio, legs, mobility
+157. Passo con allungo diagonale — cardio, mobility, core
+158. Scalatore al muro — cardio, legs, core
+159. Pugilato al sacco veloce — cardio, chest_shoulders, arms
+160. Jack da seduto — cardio, legs, chest_shoulders
+161. Squat con tocco alternato — cardio, legs, core
+162. Corsa a ginocchia alte — cardio, legs, core
+163. Saltelli dello sciatore — cardio, legs, mobility
+164. Salti a forbice — cardio, legs
+165. Squat e calcio frontale — cardio, legs, core
+166. Corda immaginaria — cardio, legs
+167. Doppio bicipite in tenuta — arms, chest_shoulders
+168. Apertura e chiusura dei pugni — arms, mobility
+169. Rotazioni degli avambracci — arms, mobility
+170. Kickback dei tricipiti — arms
+171. Plank su e giù — arms, core, chest_shoulders
+172. Spinta dei tricipiti da terra — arms, chest_shoulders
+173. Curl concentrato da seduto — arms
+174. Curl a presa inversa — arms
+175. Tenuta di presa con bottiglie — arms, back_posture
+176. Allungamento dei flessori del polso — arms, mobility
+177. Estensioni dei tricipiti da supino — arms
+178. Curl isometrico con elastico — arms
