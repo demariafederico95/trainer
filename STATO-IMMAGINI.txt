@@ -1,4 +1,4 @@
-135 foto statiche generate, indicative e non validate da un professionista.
+155 foto statiche generate, indicative e non validate da un professionista.
 0. Squat — legs, core
 1. Affondi alternati — legs, core, cardio
 2. Ponte glutei — legs, core
@@ -134,3 +134,23 @@
 132. Plank inverso — core, legs, chest_shoulders
 133. Barca a ginocchia piegate — core, mobility
 134. Flessione laterale del busto — mobility, core, back_posture
+135. Passi rapidi sul posto — cardio, legs
+136. Jack orizzontale — cardio, chest_shoulders, legs
+137. Schivate laterali — cardio, core, legs
+138. Camminata laterale dell’orso — core, chest_shoulders, cardio
+139. Salto a ginocchia raccolte — cardio, legs, core
+140. Plank jack — cardio, core, chest_shoulders
+141. Affondo con rotazione — legs, core, mobility
+142. Stacco su una gamba — legs, mobility, back_posture
+143. Affondo incrociato — legs, mobility
+144. Allungamento dei flessori dell’anca — mobility, legs
+145. Farfalla da seduto — mobility, legs
+146. Apertura diagonale con elastico — back_posture, chest_shoulders, arms
+147. Aperture inverse con bottiglie — back_posture, chest_shoulders
+148. Curl con resistenza manuale — arms
+149. Estensioni sopra la testa con bottiglia — arms
+150. Sollevamenti delle spalle — back_posture, chest_shoulders, mobility
+151. Rotazione in quadrupedia — mobility, back_posture, chest_shoulders
+152. Stretch glutei a quattro — mobility, legs
+153. Torsione da seduto — mobility, back_posture, core
+154. Crunch verso i piedi — core

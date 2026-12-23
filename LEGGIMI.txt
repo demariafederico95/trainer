@@ -1,4 +1,4 @@
-TRAINER 6.5 · 135 esercizi con foto statiche
+TRAINER 6.6 · 155 esercizi con foto statiche
 Pubblica tutti i file nello stesso percorso HTTPS. Il profilo e i preferiti restano nel browser.
 Menu → Allenamento → seleziona la zona e il livello di coinvolgimento. Il livello complementare comprende tutti e tre i livelli. Il mix completo conta ogni esercizio una sola volta.
 Controlla gli attrezzi disponibili, inclusi panca e bottiglie. Le preferenze esistenti vengono conservate. Per il catalogo completo seleziona tutti gli attrezzi, impegno Tutto e disattiva Solo preferiti.
