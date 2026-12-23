@@ -1,0 +1,116 @@
+115 immagini fotografiche. Fotografie generate, non validate da un professionista.
+0: Squat — fotografia
+1: Affondi alternati — fotografia
+2: Ponte glutei — fotografia
+3: Wall Sit — fotografia
+4: Calf raises — fotografia
+5: Squat sumo — fotografia
+6: Affondi indietro — fotografia
+7: Step jack — fotografia
+8: Slanci laterali — fotografia
+9: Good morning — fotografia
+10: Squat con pausa — fotografia
+11: Marcia alta — fotografia
+12: Ponte a una gamba — fotografia
+13: Affondi laterali — fotografia
+14: Abduzioni in piedi — fotografia
+15: Sollevamento talloni seduto — fotografia
+16: Clamshell — fotografia
+17: Estensione anca — fotografia
+18: Push-ups — fotografia
+19: Push-up al muro — fotografia
+20: Push-up sulle ginocchia — fotografia
+21: Pike push-up — fotografia
+22: Cerchi delle braccia — fotografia
+23: Alzate laterali — fotografia
+24: Alzate frontali — fotografia
+25: Scapular push-up — fotografia
+26: Plank alto — fotografia
+27: Tocchi spalle — fotografia
+28: Push-up stretti — fotografia
+29: Press sopra la testa — fotografia
+30: Aperture braccia — fotografia
+31: Wall slides — fotografia
+32: Push-up inclinati — fotografia
+33: Punch alternati — fotografia
+34: Retrazioni scapolari — fotografia
+35: Rotazioni esterne — fotografia
+36: Bird dog — fotografia
+37: Superman alternato — fotografia
+38: Cat cow — fotografia
+39: Estensioni toraciche — fotografia
+40: Rematore senza pesi — fotografia
+41: Reverse snow angel — fotografia
+42: Y raise — fotografia
+43: T raise — fotografia
+44: W raise — fotografia
+45: Chin tuck — fotografia
+46: Rotazioni toraciche — fotografia
+47: Sphinx — fotografia
+48: Scapole al muro — fotografia
+49: Hip hinge — fotografia
+50: Prone cobra — fotografia
+51: Nuotatore a terra — fotografia
+52: Allungamento dorsale — fotografia
+53: Apertura toracica — fotografia
+54: Crunch addominali — fotografia
+55: Dead bug — fotografia
+56: Plank — fotografia
+57: Side plank destro — fotografia
+58: Side plank sinistro — fotografia
+59: Mountain climber — fotografia
+60: Heel taps — fotografia
+61: Bicycle crunch — fotografia
+62: Reverse crunch — fotografia
+63: Hollow hold — fotografia
+64: Leg raises — fotografia
+65: Toe taps — fotografia
+66: Plank sulle ginocchia — fotografia
+67: Bear hold — fotografia
+68: Russian twist — fotografia
+69: Crunch obliqui — fotografia
+70: Marching bridge — fotografia
+71: Plank con sollevamento gamba — fotografia
+72: Curl senza pesi — fotografia
+73: Estensioni tricipiti — fotografia
+74: Circonduzioni polsi — fotografia
+75: Mobilità caviglie — fotografia indicativa (posa diversa dalle istruzioni)
+76: Equilibrio destro — fotografia
+77: Equilibrio sinistro — fotografia
+78: Marcia sul posto — fotografia
+79: Jumping Jacks — fotografia
+80: Rotazioni anche — fotografia
+81: Stretch polpacci — fotografia
+82: Stretch quadricipiti — fotografia
+83: Stretch tricipiti — fotografia
+84: Stretch pettorali — fotografia
+85: Mobilità collo — fotografia
+86: Camminata tallone punta — fotografia
+87: Mobilità spalle — fotografia indicativa (posa diversa dalle istruzioni)
+88: Passi laterali — fotografia indicativa (posa diversa dalle istruzioni)
+89: Respirazione diaframmatica — fotografia
+90: Squat alla sedia — fotografia
+91: Alzata dalla sedia — fotografia
+92: Push-up inclinato alla sedia — fotografia
+93: Estensione ginocchio da seduto — fotografia
+94: Marcia da seduto — fotografia
+95: Salto base con corda — fotografia
+96: Salto alternato con corda — fotografia
+97: Corda a ritmo lento — fotografia
+98: Corda passo laterale — fotografia
+99: Corda marcia alternata — fotografia
+100: Trazioni prone — fotografia
+101: Chin-up — fotografia
+102: Sospensione attiva — fotografia
+103: Sollevamento ginocchia alla barra — fotografia
+104: Sospensione alla barra — fotografia
+105: Rematore con elastico — fotografia
+106: Curl con elastico — fotografia
+107: Alzate laterali con elastico — fotografia
+108: Squat con elastico — fotografia
+109: Pallof press — fotografia
+110: Dip alle parallele — fotografia
+111: Tenuta in appoggio — fotografia
+112: Ginocchia al petto alle parallele — fotografia
+113: Push-up su parallele basse — fotografia
+114: L-sit raccolto — fotografia
