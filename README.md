@@ -4,9 +4,9 @@
 
 **Scegli un obiettivo e TRAINER adatta l’allenamento mentre ti muovi.** A ogni intervallo può cambiare l’intensità del prossimo esercizio in base alle calorie stimate o alla frequenza cardiaca. Se i battiti salgono troppo, può anche concederti più tempo per recuperare.
 
-Scegli la durata, le zone del corpo e i livelli di impegno. TRAINER compone la sessione da un catalogo di **311 esercizi** con foto e istruzioni brevi, disponibili anche offline.
+Scegli la durata, le zone del corpo e i livelli di impegno. TRAINER compone la sessione da un catalogo di **341 esercizi** con foto e istruzioni brevi, disponibili anche offline.
 
-Con **Senza attrezzatura** puoi scegliere fra 277 esercizi, di cui 117 di impegno medio e 63 alto. I 32 nuovi movimenti si eseguono senza attrezzi, pareti o sedie.
+Con **Senza attrezzatura** puoi scegliere fra 307 esercizi, di cui 117 di impegno medio e 93 alto. I 30 nuovi movimenti si eseguono senza attrezzi, pareti o sedie.
 
 ## Come si adatta al tuo obiettivo
 
@@ -40,7 +40,7 @@ TRAINER ricontrolla la proposta alla fine del conto alla rovescia e quando inizi
 
 Le sostituzioni automatiche rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
-## Modalità Focus · 7.0.7
+## Modalità Focus · 7.0.8
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |
@@ -60,6 +60,8 @@ Schermate di prova con frequenza cardiaca simulata. Nell’app la barra delle ci
 4. Con **Sostituisci** cambi esercizio mantenendo tempo e calorie accumulati. Le coppie destra e sinistra restano unite. Il menu **•••** mette in pausa e permette di consultare la serie, terminare o azzerare la sessione.
 
 ## Su iPhone e offline
+
+In **Menu → Timer e BPM**, lascia attivo **Mantieni lo schermo acceso**. TRAINER richiede lo schermo acceso dalla preparazione alla fine del lavoro e dei recuperi. Se il sistema revoca la richiesta, l’app riprova mentre è in primo piano. In pausa, in background o a fine sessione rilascia la richiesta. Se il browser non la concede, Focus avvisa che lo schermo può bloccarsi.
 
 Su iPhone, apri [**TRAINER**](https://demariafederico95.github.io/trainer/) in Safari e seleziona **Condividi → Aggiungi alla schermata Home**. Apri TRAINER dall’icona mentre sei online e attendi il caricamento iniziale. Per verificare la disponibilità offline, riapri l’app in modalità aereo. Lo schermo intero è disponibile nei browser compatibili.
 

@@ -94,11 +94,11 @@ test('Both planning modes keep the elapsed time and the series limits', () => {
 
 test('Catalog, multiselect, chair and wall, recent history and body balance', () => {
   boot()(`
-    assert.equal(pool('full').length,311);
+    assert.equal(pool('full').length,341);
     assert.equal($('zoneList').children.length,0);
     click('bodyweightQuick');
     const items = pool('full');
-    assert.equal(items.length,277);
+    assert.equal(items.length,307);
     assert(items.some(e => e.support==='wall') && items.some(e => e.equipment==='chair'));
     assert(items.every(e => gearFor(e).every(k=>k==='chair') && e.support!=='stable'));
     for (let i=0; i<100; i++) {
@@ -209,7 +209,7 @@ test('Device language, offline exercise titles and stable favorite keys', () => 
     boot(saved,false,locale)(`
       assert(EN && favorites.has(exercises[1].name));
       assert.equal(exercises[1].title,'Alternating lunges');
-      assert.equal(exercises.length,311);
+      assert.equal(exercises.length,341);
       assert(exercises.every((e,i)=>e.title===englishMoves[i][0]&&e.desc===englishMoves[i][1]));
       assert.equal($('startPauseBtn').textContent,'Start');
       assert.equal(areaLabel('Braccia + Cardio'),'Arms + Cardio');
@@ -239,7 +239,7 @@ test('Compact workout estimate stays distinct from accrued kcal', () => {
 
 test('Catalog MET assignments and recovery are independent of tick frequency', () => {
  boot()(`
-  assert.equal(exercises.length,311);
+  assert.equal(exercises.length,341);
   assert(exercises.every(e=>Number.isFinite(met(e))&&met(e)>0&&/^02[0-9]{3}$/.test(e.metRef)));
   assert.equal(new Set(exercises.map(e=>e.kind)).size,4);
   const rope=exercises[95], plank=exercises[56], stretch=exercises[81];
@@ -455,7 +455,7 @@ test('Release metadata, offline resources and localized data stay aligned',()=>{
   }
   boot()(`
     assert.equal(exercises.length,englishMoves.length);
-    assert.equal(new Set(exercises.map(x=>x.name)).size,311);
+    assert.equal(new Set(exercises.map(x=>x.name)).size,341);
     for(const [name,desc] of englishMoves)assert(name&&desc);
   `);
 });
@@ -500,14 +500,14 @@ test('Compact Home keeps the list, preparation, Focus photos and final summary',
 test('New bodyweight movements work without supports in both languages and effort filters',()=>{
   for(const lang of ['it-IT','en-US'])boot({},false,lang)(`
     bodyweightOnly=true;
-    const added=exercises.slice(279);
+    const added=exercises.slice(279,311);
     assert.equal(added.length,32);
-    assert.equal(new Set(exercises.map(x=>x.media)).size,311);
-    assert.equal(new Set(exercises.map(x=>x.title)).size,311);
+    assert.equal(new Set(exercises.map(x=>x.media)).size,341);
+    assert.equal(new Set(exercises.map(x=>x.title)).size,341);
     for(const level of ['medium','high']){
       effort=level;
       const usable=pool('full');
-      assert.equal(usable.length,level==='medium'?117:63);
+      assert.equal(usable.length,level==='medium'?117:93);
       assert.equal(usable.filter(e=>added.includes(e)).length,16);
       for(const e of added.filter(e=>e.effort===level)){
         assert(!e.support&&!gearFor(e).length&&e.title&&e.desc);
@@ -516,7 +516,57 @@ test('New bodyweight movements work without supports in both languages and effor
       }
     }
     effort='medium|high';load('full');
-    assert.equal(pool('full').length,180);
+    assert.equal(pool('full').length,210);
     assert.equal(new Set(generate(pool('full'), 'full',7).map(e=>e.area)).size,7);
   `);
+});
+
+test('All 30 advanced additions use no equipment and have localized Focus photos',()=>{
+  for (const language of ['it','en']) boot({},false,language)(`
+    bodyweightOnly=true;effort='high';load('full');
+    const added=exercises.slice(311);
+    assert.equal(added.length,30);
+    assert.equal(pool('full').length,93);
+    for(const e of added){
+      assert(!gearFor(e).length&&!e.support&&e.effort==='high');
+      assert(pool(e.area).includes(e)&&e.title&&e.desc&&e.media.startsWith('data:image/webp;base64,'));
+    }
+    start();assert(session.every(e=>pool('full').includes(e)));
+  `);
+});
+
+test('Screen wake lock spans preparation, work and rest, and renews after release',async()=>{
+  await boot()(`(async()=>{
+    let requests=0;
+    navigator.wakeLock={request:async type=>{
+      assert.equal(type,'screen');requests++;
+      return {released:false,addEventListener(_,fn){this.notify=fn},
+        async release(){this.released=true;this.notify?.()}};
+    }};
+    click('startPauseBtn');await Promise.resolve();assert(wake&&preparation);
+    click('prepNow');jump();assert.equal(phase,'rest');assert.equal(requests,1);
+    await wake.release();assert(!wake&&wakeWarning);
+    jump(now+1100);await Promise.resolve();assert(wake&&!wakeWarning);assert.equal(requests,2);
+    document.hidden=true;hideWorkout();assert(!wake);
+    document.hidden=false;restoreWorkout();await Promise.resolve();assert(wake);
+    click('fPause');assert(!wake);click('fPause');await Promise.resolve();assert(wake);
+    jump(now+plannedSeconds()*1000);assert(!wake&&!running);
+    click('startPauseBtn');await Promise.resolve();click('prepCancel');assert(!wake);
+  })()`);
+});
+
+test('Delayed wake grants cannot outlive cancellation and denial retries are bounded',async()=>{
+  await boot()(`(async()=>{
+    let grant,requests=0,released=false;
+    navigator.wakeLock={request:()=>new Promise(resolve=>{grant=resolve})};
+    click('startPauseBtn');click('prepCancel');
+    grant({async release(){released=true}});await Promise.resolve();await Promise.resolve();
+    assert(released&&!wake);
+    navigator.wakeLock.request=async()=>{requests++;throw Error('denied')};
+    start();await Promise.resolve();assert(wakeWarning);assert(running);
+    for(let i=0;i<5;i++)jump(now+100);
+    assert.equal(requests,1);jump(now+600);await Promise.resolve();assert.equal(requests,2);
+    $('keepScreen').checked=false;$('keepScreen').onchange();
+    jump(now+5000);assert.equal(requests,2);assert(!wakeWarning);
+  })()`);
 });

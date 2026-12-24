@@ -1,4 +1,4 @@
-311 foto statiche generate, indicative e non validate da un professionista.
+341 foto statiche generate, indicative e non validate da un professionista.
 0. Squat — legs, core
 1. Affondi alternati — legs, core, cardio
 2. Ponte glutei — legs, core
@@ -311,3 +311,33 @@
 308. Push-up stretto lento sulle ginocchia — arms, chest_shoulders, core
 309. Estensione prona con sollevamento gambe — back_posture, legs, core
 310. Granchio con tocco del piede — core, arms, back_posture
+311. Squat del pattinatore — legs, core, mobility
+312. Nordic inverso in ginocchio — legs, core
+313. Balzo laterale con arresto monopodalico — cardio, legs, core
+314. Squat sumo sulle punte con braccia alte — legs, core, mobility
+315. Affondo del velocista in tenuta — legs, back_posture, core
+316. Salto verticale con rimbalzo breve — cardio, legs, core
+317. Squat stretto a una ripetizione e mezza — legs, core
+318. Equilibrio monopodalico con tirata a W — back_posture, legs, mobility
+319. Passi rapidi con caduta in squat — cardio, legs
+320. Salto con ginocchio e doppia tirata — cardio, core, legs
+321. Ganci alternati con schivata bassa — cardio, arms, core
+322. Salto della rana con ritorno a passi — cardio, legs, arms
+323. Squat cosacco con passaggio basso — legs, mobility, core
+324. Doppio calcio circolare a vuoto — cardio, legs, core
+325. Push-up con una gamba sollevata — chest_shoulders, arms, core
+326. Push-up esplosivo con distacco delle mani — chest_shoulders, arms, core
+327. Pike push-up a una gamba — chest_shoulders, arms, core
+328. Push-up con spalle avanzate — arms, chest_shoulders, core
+329. Crunch laterale su avambraccio — core, legs, mobility
+330. Plank con impulsi del gluteo — legs, core, back_posture
+331. Orso con tocco della spalla — arms, core, chest_shoulders
+332. Mountain climber incrociato — cardio, core, arms
+333. Plank inverso con discese del bacino — back_posture, arms, core
+334. Arco prono in tenuta — mobility, back_posture, legs
+335. Superman con apertura a T — back_posture, chest_shoulders, legs
+336. Rematore in plank senza pesi — back_posture, arms, core
+337. Barca con remata e distensione — core, legs
+338. Hollow con cambio gamba a squadra — core, legs
+339. L-sit a terra — arms, core, chest_shoulders
+340. Passaggio laterale dell’orso — core, arms, cardio
