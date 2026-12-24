@@ -34,7 +34,7 @@ Per le zone cardio 4 e 5, TRAINER evita gli aumenti automatici di intensità.
 
 Le sostituzioni rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
-## Modalità Focus · 7.0.2
+## Modalità Focus · 7.0.3
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |

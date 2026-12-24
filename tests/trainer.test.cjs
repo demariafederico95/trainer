@@ -341,13 +341,15 @@ test('Focus entrance only runs on a fresh start with motion allowed', () => {
     let motion=true, animations=[];
     window.matchMedia=query=>({matches:motion&&query==='(prefers-reduced-motion: no-preference)'});
     for(const id of ['focusView','fClock','fTitle','fPhoto','fSteps']){
-      $(id).animate=(_,options)=>animations.push(options.duration+options.delay);
+      $(id).animate=(_,options)=>{animations.push(options.duration+options.delay);return {cancel(){}}};
     }
     start();assert.equal(animations.length,5);assert(Math.max(...animations)<=410);
     assert.equal(deadline-now,workNow*1000);
-    click('fPause');click('fPause');jump();assert.equal(animations.length,5);
-    reset();motion=false;start();assert.equal(animations.length,5);assert(running);
-    reset();motion=true;start();assert.equal(animations.length,10);
+    click('fPause');click('fPause');assert.equal(animations.length,5);
+    jump();assert.equal(animations.length,7);
+    jump(now+1000);assert.equal(animations.length,7);
+    reset();motion=false;start();assert.equal(animations.length,7);assert(running);
+    reset();motion=true;start();assert.equal(animations.length,12);
   `);
 });
 
@@ -361,5 +363,19 @@ test('Ten seconds of preparation are cancellable, unbilled and never replay on r
   now+=10000;prepTick();assert(running&&session[0]===first);
   assert.equal(deadline-now,work*1000);assert.equal(activeSeconds,0);
   click('fPause');click('fPause');assert(!preparation&&running);
+ `);
+});
+
+test('Navigation follows tab order and respects reduced motion',()=>{
+ boot()(`
+  const frames=[];
+  window.matchMedia=()=>({matches:true});
+  for(const id of ['timePanel','configSettings','calendarPage']){
+   $(id).animate=keys=>{frames.push(keys[0].transform);return {cancel(){}}};
+  }
+  click('calendarOpen');click('timerTab');click('timerTab');click('circuitTab');
+  assert.equal(frames.join(','),'translateX(14px),translateX(14px),translateX(-14px)');
+  window.matchMedia=()=>({matches:false});click('timerTab');assert.equal(frames.length,3);
+  assert(!$('timePanel').hidden);click('calendarBack');assert($('calendarPage').hidden);
  `);
 });

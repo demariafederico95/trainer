@@ -1,4 +1,4 @@
-TRAINER 7.0.2 · 279 esercizi con fotografie statiche
+TRAINER 7.0.3 · 279 esercizi con fotografie statiche
 
 Al primo accesso leggi le avvertenze e accetta le condizioni per proseguire. Puoi rileggerle dal menu. La scelta vale per questo browser fino alla cancellazione dei dati o alla modifica delle condizioni. Vedi anche ../NOTICE.txt.
 Il timer mostra le kcal accumulate. Nella schermata iniziale sotto i comandi trovi solo il totale stimato per la sessione.
