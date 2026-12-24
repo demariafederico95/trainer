@@ -16,7 +16,7 @@ Imposta il consumo che vuoi raggiungere nella sessione. Prima di ogni intervallo
 
 Per esempio, se punti a **200 kcal in 20 minuti**, al decimo minuto il riferimento è **100 kcal**. Se la previsione per quel momento è di 90 kcal, TRAINER cerca un esercizio più impegnativo. Se è di 110 kcal, ne cerca uno più leggero. Le piccole differenze entro 3 kcal non richiedono correzioni.
 
-Puoi usare questa modalità anche senza fascia cardio. La stima tiene conto del peso, del tipo di movimento e del tempo effettivo di lavoro e recupero.
+Se lasci disattivata l’opzione **Usa anche la zona cardio**, per questo obiettivo non servono né una fascia né la frequenza massima. La stima tiene conto del peso, del tipo di movimento e del tempo effettivo di lavoro e recupero.
 
 ### Zona cardio · BPM
 
@@ -30,11 +30,15 @@ Seleziona una delle **cinque zone** espresse in percentuale della frequenza card
 
 In **Calorie totali**, attiva **Usa anche la zona cardio**. Se sei sotto l’obiettivo calorico ma mancano solo 5 BPM al limite superiore della zona, TRAINER evita di aumentare l’intensità. Se il segnale viene meno, sospende gli adattamenti automatici finché non torna disponibile.
 
-Per le zone cardio 4 e 5, TRAINER evita gli aumenti automatici di intensità.
+Con il controllo cardio attivo, nelle zone 4 e 5 TRAINER evita gli aumenti automatici di intensità. Se il profilo appreso prevede un superamento di oltre 3 BPM del limite superiore, l’app dà precedenza alla riduzione dello sforzo.
 
-Le sostituzioni rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
+### Quando cambia l’esercizio
 
-## Modalità Focus · 7.0.3
+TRAINER ricontrolla la proposta alla fine del conto alla rovescia e quando inizia il lavoro dopo un recupero. Se nel frattempo i battiti sono saliti, anche un movimento scelto manualmente durante il recupero può essere alleggerito. Durante l’esercizio il controllo cardio può mettere in pausa il timer. Le sostituzioni automatiche avvengono al cambio di intervallo.
+
+Le sostituzioni automatiche rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
+
+## Modalità Focus · 7.0.4
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |

@@ -379,3 +379,106 @@ test('Navigation follows tab order and respects reduced motion',()=>{
   assert(!$('timePanel').hidden);click('calendarBack');assert($('calendarPage').hidden);
  `);
 });
+
+test('Calories alone do not depend on HR settings, combined mode still respects them', () => {
+  boot()(`
+    settings.targetMode='kcal';settings.guardHR=false;
+    settings.hrAge=null;settings.hrMaxOverride=null;settings.hrZone=5;applyHRZone();
+    settings.targetKcal=2000;load('full');
+    const light=pool('full').find(e=>rank(e)===1&&!pairs[e.name]&&
+      pool('full').some(x=>x.area===e.area&&rank(x)===2&&!pairs[x.name]));
+    assert(light);session=[light];idx=0;
+    chooseExercise();assert.equal(rank(session[0]),2);
+    settings.guardHR=true;session=[light];chooseExercise();assert.equal(session[0],light);
+    settings.hrAge=40;applyHRZone();
+    for(let i=0;i<3;i++){ingestHR(130);now+=2000}
+    assert.equal(hr(),130);chooseExercise();assert.equal(session[0],light);
+    settings.hrZone=3;applyHRZone();chooseExercise();assert.equal(rank(session[0]),2);
+  `);
+});
+
+test('A higher calorie preview expires when the sensor goes stale during preparation', () => {
+  boot()(`
+    settings.targetMode='kcal';settings.guardHR=true;settings.hrAge=40;
+    settings.hrZone=3;settings.targetKcal=2000;applyHRZone();load('full');
+    const light=pool('full').find(e=>rank(e)===1&&!pairs[e.name]&&
+      pool('full').some(x=>x.area===e.area&&rank(x)===2&&!pairs[x.name]&&!session.includes(x)));
+    assert(light);session[0]=light;
+    for(let i=0;i<3;i++){ingestHR(130);now+=2000}
+    click('startPauseBtn');assert.equal(rank(preparation.first),2);
+    now+=10000;prepTick();assert.equal(hr(),null);
+    assert(running);assert.equal(session[0],light);assert.equal(metSeconds,0);
+  `);
+});
+
+test('Heart-rate decisions use fresh boundaries and respect manual choices and predictions',()=>{
+  boot()(`
+    settings.targetMode='bpm';settings.hrAge=40;settings.hrZone=3;applyHRZone();
+    load('full');const e=session[0];assert.equal(settings.hrHigh,144);
+    activeSeconds=59;assert.equal(adjustmentDirection(e,110),0);
+    activeSeconds=60;assert.equal(adjustmentDirection(e,110),1);
+    assert.equal(adjustmentDirection(e,110,true),0);
+    assert.equal(adjustmentDirection(e,145,true),-1);
+    assert.equal(adjustmentDirection(e,null),0);
+    settings.targetMode='kcal';settings.targetKcal=2000;settings.guardHR=true;
+    assert.equal(adjustmentDirection(e,139),0);
+    assert.equal(adjustmentDirection(e,130),1);
+    learned[e.name+'|'+work]={n:3,delta:20};
+    assert.equal(adjustmentDirection(e,130),-1);
+    settings.targetMode='classic';assert.equal(adjustmentDirection(e,150),0);
+  `);
+});
+
+test('A manual recovery selection can still be eased if BPM rises before work',()=>{
+  boot()(`
+    settings.targetMode='bpm';settings.hrAge=40;settings.hrZone=3;applyHRZone();
+    load('full');start();jump();assert.equal(phase,'rest');
+    const medium=pool('full').find(e=>rank(e)===2&&!pairs[e.name]&&
+      pool('full').some(x=>x.area===e.area&&rank(x)===1&&!pairs[x.name]&&!session.includes(x)));
+    assert(medium);session[1]=medium;swappedNext=1;
+    now=deadline-4000;ingestHR(147);now+=2000;ingestHR(147);now+=2000;ingestHR(147);tick();
+    assert.equal(phase,'work');assert.equal(rank(session[1]),1);
+    assert.equal(session[1].area,medium.area);assert.equal(remaining,work);
+  `);
+});
+
+test('Release metadata, offline resources and localized data stay aligned',()=>{
+  const version=page.match(/name="trainer-version" content="([^"]+)"/)[1];
+  assert(page.includes('<title>TRAINER '+version+'</title>'));
+  const worker=readFileSync(join(__dirname,'..','sw.js'),'utf8');
+  assert(worker.includes("const cacheName = prefix + '"+version+"'"));
+  const manifest=JSON.parse(readFileSync(join(__dirname,'..','manifest.webmanifest'),'utf8'));
+  const assets=[manifest.start_url.slice(2),'manifest.webmanifest','icon-180.png',...manifest.icons.map(i=>i.src)];
+  for(const name of assets){
+    assert(worker.includes("'"+name+"'"));
+    assert(readFileSync(join(__dirname,'..',name)).length);
+  }
+  boot()(`
+    assert.equal(exercises.length,englishMoves.length);
+    assert.equal(new Set(exercises.map(x=>x.name)).size,279);
+    for(const [name,desc] of englishMoves)assert(name&&desc);
+  `);
+});
+
+test('Adaptive sessions complete on schedule and retain filters with changing BPM', () => {
+  for (const modeName of ['classic','bpm','kcal','combined']) {
+    boot()(`
+      settings.targetMode='${modeName === 'combined'?'kcal':modeName}';
+      settings.guardHR=${modeName === 'combined'};
+      settings.hrAge=40;settings.hrZone=3;applyHRZone();
+      planningChange({totalMinutes:20,planMode:'total',work:30,rest:10});
+      bodyweightOnly=true;effort='medium|high';load('legs|arms');
+      const allowed=new Set(pool(selected)), total=plannedSeconds();
+      const begin=now;start();
+      for(let t=0;t<=total;t++){
+        now=begin+t*1000;
+        if(t%180<155)ingestHR([112,133,147][Math.floor(t/60)%3]);
+        tick();
+        if(t<total){assert(running);assert(allowed.has(session[idx]))}
+      }
+      assert.equal(phase,'done');assert.equal(history[0].duration,total);
+      assert.equal(activeSeconds+recoverySeconds,total);assert(history[0].kcal>0);
+      if(guard())assert(extraRest>0);else assert.equal(extraRest,0);
+    `);
+  }
+});
