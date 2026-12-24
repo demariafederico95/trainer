@@ -63,6 +63,7 @@ function boot(saved = {}, storageFull = false, language = 'it-IT', firstVisit = 
     const click = id => $(id).onclick();
     const jump = (time = deadline) => { now = time; tick() };
     const start = () => {click('startPauseBtn');if(preparation)click('prepNow')};
+    const wallMs = () => plannedSeconds()*1000 + session.filter(e=>e.switchSides).length*rounds*5000;
     const reset = () => click('resetBtn');
     const skip = () => click('skipBtn');
   `);
@@ -141,7 +142,7 @@ test('Delayed ticks, pause, recovery at the boundary, incomplete rounds and expo
     }
     assert.equal(phase,'done');assert.equal(history[0].rounds,0);
     assert.equal(history[0].count,session.length*2-2);assert(!plan[day]?.done);
-    reset();start();jump(now+840000);
+    reset();start();jump(now+wallMs());
     assert.equal(history[0].rounds,2);assert.equal(history[0].duration,840);assert(plan[day].done);
     let output;downloadFile=(name,text)=>{output=text};
     tcx(history[0]);assert(output.includes('<TotalTimeSeconds>840</TotalTimeSeconds>'));
@@ -156,7 +157,7 @@ test('Reduced catalog and repeated exercises highlight exactly one interval', ()
     assert($('startPauseBtn').disabled);assert.equal($('timerDisplay').textContent,'00:00');
     toggleFavorite(exercises[0]);assert.equal(active().length,1);
     start();jump();assert.equal(active().length,1);assert.equal(active()[0],$('exerciseList').children[1]);
-    jump(now+plannedSeconds()*1000);assert.equal(active().length,0);
+    jump(now+wallMs());assert.equal(active().length,0);
   `);
 });
 
@@ -182,7 +183,7 @@ test('Cardio thresholds, lock and actual time spent in extended recovery', () =>
 test('A damaged collection or a full store does not block the timer', () => {
   boot({'trainer-history':'[null]','trainer-plan':'{"invalid":null}','trainer-favorites':'{}'},true)(`
     assert(!$('storageNotice').hidden);
-    start();jump(now+plannedSeconds()*1000);
+    start();jump(now+wallMs());
     assert.equal(phase,'done');assert.equal(history.length,1);
   `);
 });
@@ -197,7 +198,7 @@ test('Weight fallback and kcal target with no saved weight', () => {
     $('weightInput').value='';$('weightInput').onchange();
     assert.equal(rawKcal(12000),245);
     settings.targetMode='kcal';start();assert(running);
-    jump(now+plannedSeconds()*1000);
+    jump(now+wallMs());
     assert(history[0].kcal>0 && history[0].referenceKg===70 && history[0].estimatedWeight);
   `);
 });
@@ -232,7 +233,7 @@ test('Compact workout estimate stays distinct from accrued kcal', () => {
       start();jump();
       assert(phase==='rest' && !$('forecast').hidden);
       assert(Number($('kcalActual').textContent)>0);
-      jump(now+plannedSeconds()*1000);assert($('forecast').hidden);
+      jump(now+wallMs());assert($('forecast').hidden);
     `);
   }
 });
@@ -470,13 +471,16 @@ test('Adaptive sessions complete on schedule and retain filters with changing BP
       bodyweightOnly=true;effort='medium|high';load('legs|arms');
       const allowed=new Set(pool(selected)), total=plannedSeconds();
       const begin=now;start();
-      for(let t=0;t<=total;t++){
+      let switching=0;
+      for(let t=0;running&&t<=total+session.length*rounds*5;t++){
         now=begin+t*1000;
         if(t%180<155)ingestHR([112,133,147][Math.floor(t/60)%3]);
         tick();
-        if(t<total){assert(running);assert(allowed.has(session[idx]))}
+        if(changeSeconds) switching++;
+        if(running) assert(allowed.has(session[idx]));
       }
       assert.equal(phase,'done');assert.equal(history[0].duration,total);
+      assert.equal(now-begin,(total+switching)*1000);
       assert.equal(activeSeconds+recoverySeconds,total);assert(history[0].kcal>0);
       if(guard())assert(extraRest>0);else assert.equal(extraRest,0);
     `);
@@ -491,7 +495,7 @@ test('Compact Home keeps the list, preparation, Focus photos and final summary',
     click('startPauseBtn');assert.equal($('prepPhoto').src,preparation.first.media);
     click('prepNow');assert.equal($('fPhoto').src,session[0].media);
     jump();assert.equal(phase,'rest');assert.equal($('fPhoto').src,session[1].media);
-    jump(now+plannedSeconds()*1000);assert.equal(phase,'done');
+    jump(now+wallMs());assert.equal(phase,'done');
     assert(!$('sessionMessage').hidden);assert($('exerciseTitle').textContent);
     reset();assert($('sessionMessage').hidden);
   `);
@@ -550,7 +554,7 @@ test('Screen wake lock spans preparation, work and rest, and renews after releas
     document.hidden=true;hideWorkout();assert(!wake);
     document.hidden=false;restoreWorkout();await Promise.resolve();assert(wake);
     click('fPause');assert(!wake);click('fPause');await Promise.resolve();assert(wake);
-    jump(now+plannedSeconds()*1000);assert(!wake&&!running);
+    jump(now+wallMs());assert(!wake&&!running);
     click('startPauseBtn');await Promise.resolve();click('prepCancel');assert(!wake);
   })()`);
 });
@@ -569,4 +573,54 @@ test('Delayed wake grants cannot outlive cancellation and denial retries are bou
     $('keepScreen').checked=false;$('keepScreen').onchange();
     jump(now+5000);assert.equal(requests,2);assert(!wakeWarning);
   })()`);
+});
+
+test('Side switch gives two equal halves plus five unbilled seconds and cues only once',()=>{
+ for(const lang of ['it','en'])boot({},false,lang)(`
+   settings.targetMode='classic';session[0]=exercises[123];start();
+   const begin=now;const cues=[];beep=k=>cues.push(k);
+   jump(begin+14999);assert.equal(changeSeconds,0);
+   jump(begin+15000);assert.equal(changeSeconds,5);assert.equal(activeSeconds,15);
+   const spent=metSeconds;const left=$('totalRemaining').textContent;
+   assert.equal($('focusView').dataset.state,'switch');
+   assert($('fPhase').textContent.includes(EN?'Switch sides':'Cambio lato'));
+   assert.equal($('fClock').textContent,'00:05');assert(!swapExercise());
+   jump(begin+19000);assert.equal(changeSeconds,1);assert.equal(metSeconds,spent);
+   assert.equal($('totalRemaining').textContent,left);assert.equal(cues.join(','),'change');
+   jump(begin+20000);assert.equal(changeSeconds,0);assert.equal(remaining,15);
+   assert.equal(sideStage,2);assert.equal(completed,0);
+   jump(begin+35000);assert.equal(activeSeconds,30);assert.equal(completed,1);
+   assert.equal(metSeconds,spent*2);assert.equal(phase,'rest');
+ `);
+});
+
+test('Switch follows shortened work, can pause or end early, and clears on reset',()=>{
+ boot()(`
+   session[0]=exercises[122];start();jump(now+17000);assert.equal(changeSeconds,3);
+   click('fPause');jump(now+20000);click('fPause');assert.equal(changeSeconds,3);
+   jump(now+1000);assert.equal(changeSeconds,2);assert.equal(activeSeconds,15);
+   click('fSkip');assert.equal(remaining,15);assert.equal(changeSeconds,0);
+   jump();assert.equal(activeSeconds,30);assert.equal(completed,1);
+   reset();session[0]=exercises[12];start();jump(now+15000);reset();
+   assert.equal(changeSeconds,0);assert.equal(sideStage,0);
+   settings.targetMode='bpm';settings.hrAge=45;settings.hrZone=3;applyHRZone();
+   session[0]=exercises[0];session[1]=exercises[12];start();
+   now=deadline-4000;ingestHR(145);now+=2000;ingestHR(145);now+=2000;ingestHR(145);tick();
+   jump();assert.equal(workNow,20);jump(now+10000);assert.equal(changeSeconds,5);
+   jump(now+15000);assert.equal(activeSeconds,50);assert.equal(completed,2);
+ `);
+});
+test('Alternating and paired moves do not trigger, delayed ticks preserve the active clock',()=>{
+ boot()(`
+   assert(exercises.filter(e=>e.switchSides).length>40);
+   assert(exercises.every(e=>!pairs[e.name]||!e.switchSides));
+   for(const i of [1,37,159,281,285,291,317,325]){
+     session[0]=exercises[i];start();jump(now+15000);assert.equal(changeSeconds,0);
+     jump();assert.equal(completed,1);reset();
+   }
+   planningChange({work:31,rest:10});session[0]=exercises[121];start();
+   const duration=workNow;const begin=now;
+   jump(begin+duration*500+5500);assert.equal(activeSeconds,duration/2+.5);
+   jump(begin+duration*1000+5000);assert.equal(activeSeconds,duration);
+ `);
 });

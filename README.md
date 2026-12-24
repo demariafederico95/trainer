@@ -40,7 +40,7 @@ TRAINER ricontrolla la proposta alla fine del conto alla rovescia e quando inizi
 
 Le sostituzioni automatiche rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
-## Modalità Focus · 7.0.8
+## Modalità Focus · 7.0.9
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |
@@ -51,6 +51,8 @@ Dopo **Avvia** hai 10 secondi per prendere posizione guardando la foto del primo
 All’avvio, il timer entra in primo piano e la foto compare con una breve dissolvenza. La transizione rispetta la preferenza di sistema per il movimento ridotto e non si ripete alla ripresa.
 
 Schermate di prova con frequenza cardiaca simulata. Nell’app la barra delle cinque zone richiede un segnale valido e una frequenza massima disponibile.
+
+Per i movimenti da eseguire un lato alla volta, Focus segnala il cambio con un avviso viola e, se i suoni sono attivi, con un doppio segnale. I 5 secondi per cambiare posizione si aggiungono al tempo reale e non consumano il tempo di lavoro. Puoi anticipare il secondo lato con **Riparti**. I movimenti alternati e le coppie con due intervalli separati seguono la sequenza normale.
 
 ## Il primo allenamento
 

@@ -1,4 +1,8 @@
-TRAINER 7.0.8 · 341 esercizi con fotografie statiche
+TRAINER 7.0.9 · 341 esercizi con fotografie statiche
+
+Per i movimenti da eseguire un lato alla volta, Focus segnala il cambio con un avviso viola e, se i suoni sono attivi, con un doppio segnale. I 5 secondi per cambiare posizione si aggiungono al tempo reale e non consumano il tempo di lavoro. Puoi anticipare il secondo lato con Riparti. I movimenti alternati e le coppie con due intervalli separati seguono la sequenza normale.
+
+For unilateral holds and sets, a purple alert and a double cue (when sounds are enabled) mark a five-second pause halfway through work. This time is excluded from workout duration and energy. Continue starts the second side early.
 
 Adattamento in 7.0.5
 Le calorie senza controllo cardio usano solo la proiezione energetica. Con la zona cardio attiva, la disponibilità e l’età dei campioni vengono controllate di nuovo alla partenza. Una previsione elevata può richiedere un livello più leggero. Le scelte manuali nel recupero non vengono aumentate automaticamente. Il lavoro già accorciato per recupero extra non viene modificato una seconda volta.
