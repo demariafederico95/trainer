@@ -25,7 +25,8 @@ function element() {
   };
 }
 
-function boot(saved = {}, storageFull = false, language = 'it-IT') {
+function boot(saved = {}, storageFull = false, language = 'it-IT', firstVisit = false) {
+  if (!firstVisit) saved['trainer-terms-version']='1';
   const elements = new Map();
   for (const [tag, id] of page.matchAll(/<[^<>]+\bid="([^"]+)"[^<>]*>/g)) {
     assert(!elements.has(id), 'Duplicate ID ' + id);
@@ -284,4 +285,26 @@ test('Personal HR profile only adjusts matching complete cardio intervals with f
    else assert.equal(calibrationDelta,0);
   }
  `);
+});
+
+test('First visit, decline, accept, local persistence, review and changed revision', () => {
+ const saved={};
+ const run=boot(saved,false,'it',true);
+ run(`
+   assert($('trainerContent').hidden && !$('terms').hidden && $('acceptTerms').disabled);
+   click('acceptTerms');start();assert(!running&&!termsAccepted);
+   click('declineTerms');assert(!$('termsDeclined').hidden && $('trainerContent').hidden);
+   click('reviewTerms');assert(!$('termsCheck').checked);
+ `);
+ assert.equal(Object.keys(saved).length,0);
+ run(`
+   $('termsCheck').checked=true;$('termsCheck').onchange();click('acceptTerms');
+   assert(termsAccepted && !$('trainerContent').hidden);
+   click('openTerms');assert($('termsActions').hidden);click('termsBack');assert($('terms').hidden);
+ `);
+ assert.equal(saved['trainer-terms-version'],'1');
+ boot(saved,false,'en',true)("assert(termsAccepted && $('terms').hidden)");
+ saved['trainer-terms-version']='0';
+ boot(saved,false,'it',true)("assert(!termsAccepted && $('trainerContent').hidden)");
+ boot({},true,'it',true)(" $('termsCheck').checked=true;click('acceptTerms');assert(termsAccepted&&!$('storageNotice').hidden)");
 });
