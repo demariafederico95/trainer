@@ -1,5 +1,12 @@
-TRAINER 6.9.2 · 279 esercizi con fotografie statiche
-Aggiunti 100 esercizi senza attrezzi: 20 gambe, 15 petto e spalle, 15 schiena, 15 core, 10 braccia, 15 cardio e 10 mobilità. Per vedere solo gli esercizi mirati, scegli la zona e imposta «Solo principale».
+TRAINER 6.9.3 · 279 esercizi con fotografie statiche
+
+Novità della versione 6.9.3
+• Avvia, Salta e Reset sono subito sotto il timer. Durante la sessione i filtri rapidi si spostano sotto la scheda per dare più spazio alla foto. Il menu resta accessibile in alto.
+• Il catalogo si carica quando lo apri. La ricerca e i conteggi rispettano i filtri selezionati.
+• Il generatore distribuisce le zone disponibili nei circuiti brevi. Nuovo mix dà meno priorità agli esercizi della serie appena proposta.
+• In caso di pausa o salto, il timer conserva il tempo effettivo. Solo i secondi extra di recupero utilizzati riducono il lavoro successivo. Il diario conta le serie con tutti gli intervalli di lavoro completati.
+• Se il salvataggio locale non riesce, compare un avviso. Prima di chiudere scegli Menu → Diario → Esporta attività → Backup dati locali.
+• La prima apertura online completa prepara una sola copia della pagina per l’uso offline. Per aggiornare un’installazione esistente, riaprila con la rete attiva e verifica la versione nel menu.
 
 Schermata principale
 Durata totale — scegli da 6 a 80 minuti. L’app calcola fino a 10 serie, ciascuna da 6 a 8 minuti con recuperi inclusi. Per 9, 10, 11 e 17 minuti, il tempo non divisibile in serie intere diventa recupero finale visibile nel riepilogo.
@@ -15,9 +22,17 @@ Per il catalogo completo seleziona tutti gli attrezzi, impegno Tutti e disattiva
 Le foto generate e le calorie sono indicative. Nessun dato cardio simulato. Su Safari iPhone serve un ponte nativo per il cardio.
 Il backup JSON comprende le preferenze, lo storico e i profili cardiaci locali. Conservalo in modo riservato.
 
-Filtri multipli: seleziona più zone o livelli di impegno e premi Applica selezione. Le zone sono alternate nel circuito, senza duplicati nel catalogo.
+Filtri multipli
+Seleziona più zone o livelli di impegno e premi Applica selezione. Le zone sono alternate nel circuito, senza duplicati nel catalogo.
 Le selezioni applicate vengono mantenute alla riapertura. Il diario permette di assegnare anche la combinazione di zone attualmente selezionata.
 
-Il filtro rapido Senza attrezzatura include 245 esercizi, compresi quelli al muro o con una sedia stabile. Esclude gli altri attrezzi. Muro e sedia sono identificati con la relativa etichetta; gli esercizi con sedia sono disponibili nel filtro rapido anche se la sedia era disattivata nelle preferenze degli attrezzi. Disattivalo per ripristinare gli attrezzi selezionati. Il circuito alterna le zone e i tipi di movimento, dando priorità agli esercizi non svolti nelle ultime quattro sessioni registrate dalla 6.9. Lo storico precedente rimane intatto; le sessioni precedenti non contengono i nomi degli esercizi. Le foto sono rappresentazioni generate e indicative, non validate da un professionista.
+Il filtro rapido Senza attrezzatura include 245 esercizi, compresi quelli al muro o con una sedia stabile. Esclude gli altri attrezzi. Muro e sedia sono identificati con la relativa etichetta. Gli esercizi con sedia sono disponibili nel filtro rapido anche se la sedia era disattivata nelle preferenze degli attrezzi. Disattivalo per ripristinare gli attrezzi selezionati. Il circuito alterna le zone e i tipi di movimento, dando priorità agli esercizi non svolti nelle ultime quattro sessioni registrate dalla 6.9. Lo storico precedente rimane intatto. Le sessioni precedenti non contengono i nomi degli esercizi. Le foto sono rappresentazioni generate e indicative, non validate da un professionista.
 
-Cardio: scegli una delle cinque fasce percentuali della FC massima (50–60, 60–70, 70–80, 80–90, 90–100%). Inserisci l’età: FC max stimata = 220 − età. Se conosci la FC max personale, puoi indicarla nel campo facoltativo e sostituire la stima. I limiti BPM sono calcolati, non personalizzabili separatamente. La stima è indicativa, non clinica. Le zone 4 e 5 non aumentano automaticamente lo sforzo. Le impostazioni cardio non cambiano durante un timer in corso. Riferimento: https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates/
+Cardio
+Scegli una delle cinque fasce percentuali della FC massima (50–60, 60–70, 70–80, 80–90, 90–100%). Inserisci l’età per ottenere la FC max stimata con la formula 220 − età. Se conosci la FC max personale, puoi indicarla nel campo facoltativo e sostituire la stima. I limiti BPM sono calcolati, non personalizzabili separatamente. La stima è indicativa, non clinica. Le zone 4 e 5 non aumentano automaticamente lo sforzo. Le impostazioni cardio non cambiano durante un timer in corso. Per approfondire
+https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates/
+
+Verifica per lo sviluppatore
+Dalla cartella del progetto, con Node.js 20 o successivo, esegui
+node --test tests/trainer.test.cjs
+I test usano l’app inclusa in index.html, un orologio controllato e dati locali isolati. I campioni cardio di prova sono confinati ai test. L’app non dipende da Node.js.
