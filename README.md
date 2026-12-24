@@ -1,5 +1,7 @@
 # TRAINER
 
+[**Apri TRAINER su iPhone**](https://demariafederico95.github.io/trainer/) · [Come installarla](#su-iphone-e-offline)
+
 **Scegli un obiettivo e TRAINER adatta l’allenamento mentre ti muovi.** A ogni intervallo può cambiare l’intensità del prossimo esercizio in base alle calorie stimate o alla frequenza cardiaca. Se i battiti salgono troppo, può anche concederti più tempo per recuperare.
 
 Scegli la durata, le zone del corpo e i livelli di impegno. TRAINER compone la sessione da un catalogo di **279 esercizi** con foto e istruzioni brevi, disponibili anche offline.
@@ -53,7 +55,7 @@ Schermate di prova con frequenza cardiaca simulata. Nell’app la barra delle ci
 
 ## Su iPhone e offline
 
-Apri il sito dell’app in Safari e seleziona **Condividi → Aggiungi alla schermata Home**. Apri TRAINER dall’icona mentre sei online e attendi il caricamento iniziale. Per verificare la disponibilità offline, riapri l’app in modalità aereo. Lo schermo intero è disponibile nei browser compatibili.
+Su iPhone, apri [**TRAINER**](https://demariafederico95.github.io/trainer/) in Safari e seleziona **Condividi → Aggiungi alla schermata Home**. Apri TRAINER dall’icona mentre sei online e attendi il caricamento iniziale. Per verificare la disponibilità offline, riapri l’app in modalità aereo. Lo schermo intero è disponibile nei browser compatibili.
 
 TRAINER usa l’italiano sui dispositivi impostati in italiano e l’inglese sulle altre lingue. Preferenze e storico sono locali. La cancellazione dei dati del sito può rimuoverli.
 
