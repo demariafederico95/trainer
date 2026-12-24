@@ -1,4 +1,4 @@
-TRAINER 6.7 · 179 esercizi con fotografie statiche
+TRAINER 6.8 · 179 esercizi con fotografie statiche
 Aggiunti 12 esercizi cardio e 12 per le braccia. Per vedere solo gli esercizi mirati, scegli la zona e imposta «Solo principale».
 
 Schermata principale
@@ -14,3 +14,6 @@ Pubblica tutti i file nello stesso percorso HTTPS. Profilo e preferiti restano n
 Per il catalogo completo seleziona tutti gli attrezzi, impegno Tutti e disattiva Solo preferiti. Prima di allenarti scegli solo gli attrezzi che hai a disposizione.
 Le foto generate e le calorie sono indicative. Nessun dato cardio simulato. Su Safari iPhone serve un ponte nativo per il cardio.
 Il backup JSON comprende le preferenze, lo storico e i profili cardiaci locali. Conservalo in modo riservato.
+
+Filtri multipli: seleziona più zone o livelli di impegno e premi Applica selezione. Le zone sono alternate nel circuito, senza duplicati nel catalogo.
+Le selezioni applicate vengono mantenute alla riapertura. Il diario permette di assegnare anche la combinazione di zone attualmente selezionata.

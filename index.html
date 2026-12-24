@@ -7,7 +7,7 @@
 <meta content="#f2f2f7" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<title>TRAINER 6.7</title>
+<title>TRAINER 6.8</title>
 <style>
     :root {
       --bg: #f2f2f7;
@@ -571,7 +571,7 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--separator);bo
 .plan-total span:last-child{white-space:nowrap}
 #planning button:disabled{opacity:.6}
 #intervalInfo{color:var(--secondary);font-size:.82rem;line-height:1.4;margin-top:3px}
-</style></head>
+</style><style>.multi-filter{width:100%;margin:4px 0}.multi-filter>summary{padding:10px 12px;border:1px solid var(--separator);border-radius:12px;min-height:44px;overflow-wrap:anywhere;cursor:pointer}.multi-panel{padding:8px;display:grid;gap:4px}.multi-panel label{display:flex;align-items:center;gap:10px;min-height:44px}.multi-panel button{width:100%}</style></head>
 <body>
 <div class="app">
 <header>
@@ -625,7 +625,7 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--separator);bo
  <div class="menu-head">
   <div class="menu-top">
    <button id="calendarBack" type="button">‹ Allenamento</button>
-   <span>TRAINER 6.7</span>
+   <span>TRAINER 6.8</span>
   </div>
   <nav aria-label="Sezioni del menu" id="menuSwitch">
    <button id="circuitTab" type="button" aria-controls="configSettings" aria-pressed="true">Circuito</button>
@@ -635,11 +635,11 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--separator);bo
  </div>
  <section class="card" id="configSettings" aria-labelledby="circuitTab">
   <div hidden id="circuitGrid"></div>
-  <label class="field">Zona da allenare
+  <div class="field">Zona da allenare
    <select aria-label="Parte del corpo" id="bodyPartSelect">
 <option value="all">Tutto il corpo</option>
 <option value="legs">Gambe e glutei</option><option value="chest_shoulders">Petto e spalle</option><option value="back_posture">Schiena e postura</option><option value="core">Core e addominali</option><option value="arms">Braccia</option><option value="cardio">Cardio</option><option value="mobility">Mobilità ed equilibrio</option></select>
-  </label>
+  </div>
   <label class="field" id="depthField">Coinvolgimento della zona
    <select id="depth">
     <option value="1">Solo principale</option>
@@ -647,7 +647,7 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--separator);bo
     <option value="3">Anche complementare</option>
    </select>
   </label>
-  <label class="field">Impegno<select id="effort"><option value="all">Tutti</option><option value="low">Basso</option><option value="medium">Medio</option><option value="high">Alto</option></select></label>
+  <div class="field">Impegno<select id="effort"><option value="all">Tutti</option><option value="low">Basso</option><option value="medium">Medio</option><option value="high">Alto</option></select></div>
   <label class="screen-option"><input id="favoritesOnly" type="checkbox">Solo preferiti</label>
   <details id="gearPanel" class="menu-fold">
    <summary><span>Attrezzatura</span><span id="gearCount"></span></summary>
@@ -937,9 +937,10 @@ function initAudio(){if(!sound)return;try{const A=window.AudioContext||window.we
 function beep(kind){if(!sound||!audio||audio.state!=='running')return;try{let notes=kind==='finish'?[660,880,1100]:kind==='change'?[660,880]:[520];notes.forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.14)})}catch{}}
 function nextExercise(){return session[idx+1]||(round+1<rounds?session[0]:null)}
 for(const entry of Object.values(plan))if(entry.area==='arms_mobility')entry.area='mobility';
-const circuits=[['full','Tutto il corpo'],...groups.map(([l,a])=>[a,l])]; const label=a=>circuits.find(x=>x[0]===a)?.[1]||a; const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; const today=()=>dateKey(new Date());
-const equipmentNames={chair:'Sedia',rope:'Corda da saltare',bar:'Barra trazioni',band:'Elastici',parallel:'Parallele',bench:'Panca bassa',bottles:'Bottiglie'};let enabled=new Set(Array.isArray(settings.equipment)?settings.equipment:Object.keys(equipmentNames));let effort=["low","medium","high"].includes(settings.effort)?settings.effort:"all";let depth=[1,2,3].includes(settings.depth)?settings.depth:3;
-const matchesZone=(e,a)=>a==='full'||a==='all'||e.zones.slice(0,depth).includes(a);
+const circuits=[['full','Tutto il corpo'],...groups.map(([l,a])=>[a,l])]; const label=a=>String(a).split('|').map(k=>circuits.find(x=>x[0]===k)?.[1]||k).join(' + '); const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; const today=()=>dateKey(new Date());
+const equipmentNames={chair:'Sedia',rope:'Corda da saltare',bar:'Barra trazioni',band:'Elastici',parallel:'Parallele',bench:'Panca bassa',bottles:'Bottiglie'};let enabled=new Set(Array.isArray(settings.equipment)?settings.equipment:Object.keys(equipmentNames));const effortKeys=['low','medium','high'];const normalizeEffort=v=>{const a=effortKeys.filter(k=>String(v).split('|').includes(k));return !a.length||a.length===3?'all':a.join('|')};let effort=normalizeEffort(settings.effort);const matchesEffort=e=>effort==='all'||effort.split('|').includes(e.effort);let depth=[1,2,3].includes(settings.depth)?settings.depth:3;
+const normalizeZone=v=>{const keys=groups.map(g=>g[1]).filter(k=>String(v).split('|').includes(k));return !keys.length||keys.length===groups.length?'full':keys.join('|')};
+const matchesZone=(e,a)=>a==='full'||a==='all'||a.split('|').some(k=>e.zones.slice(0,depth).includes(k));
 function toggleFavorite(e){
  if(favorites.has(e.name))favorites.delete(e.name);else favorites.add(e.name);
  save('favorites',[...favorites]);
@@ -963,11 +964,11 @@ function refreshCatalog(){
  for(const e of all.sort((a,b)=>Number(usable.includes(b))-Number(usable.includes(a))||a.name.localeCompare(b.name,'it'))){
  const row=document.createElement('div'),detail=document.createElement('div'),why=[];
  for(const key of gearFor(e))if(!enabled.has(key))why.push('Richiede '+equipmentNames[key].toLocaleLowerCase('it'));
- if(effort!=='all'&&e.effort!==effort)why.push('impegno diverso');
+ if(!matchesEffort(e))why.push('impegno diverso');
  if(favoritesOnly&&!favorites.has(e.name))why.push('fuori dai preferiti');
  row.style.cssText='padding:9px 3px;border-bottom:1px solid #8794a533;font-weight:600';
  row.dataset.name=e.name.toLocaleLowerCase('it');row.textContent=e.name;
- if(selected!=='full')row.textContent+=' · '+['principale','secondaria','complementare'][e.zones.indexOf(selected)];
+ if(selected!=='full')row.textContent+=' · '+selected.split('|').filter(k=>e.zones.slice(0,depth).includes(k)).map(k=>label(k)+' ('+['principale','secondaria','complementare'][e.zones.indexOf(k)]+')').join(', ');
  detail.style.cssText='font-size:.8rem;font-weight:400;margin-top:3px';
  detail.textContent=why.length?'Escluso · '+why.join(', '):(session.includes(e)?'Nel giro':'Disponibile')+' · '+gearLabel(e);
  const star=document.createElement('button');star.className='fav';star.type='button';
@@ -978,9 +979,31 @@ function refreshCatalog(){
  }
  filterCatalog();
 }
-const pool=a=>exercises.filter(e=>(!favoritesOnly||favorites.has(e.name))&&(effort==="all"||e.effort===effort)&&gearFor(e).every(key=>enabled.has(key))&&matchesZone(e,a)); function mix(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const pool=a=>exercises.filter(e=>(!favoritesOnly||favorites.has(e.name))&&matchesEffort(e)&&gearFor(e).every(key=>enabled.has(key))&&matchesZone(e,a)); function mix(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 const pairs={'Side plank destro':'Side plank sinistro','Side plank sinistro':'Side plank destro','Equilibrio destro':'Equilibrio sinistro','Equilibrio sinistro':'Equilibrio destro'};
 function generate(items,area,n){
+ if(area.includes('|')){
+   const keys=area.split('|'), result=[], used=new Set(), limit=Math.min(n,items.length);
+   const queues=mix(keys).map(k=>{const eligible=items.filter(e=>matchesZone(e,k));return generate(eligible,k,eligible.length)});
+   while(result.length<limit){
+     let added=false;
+     for(const q of queues){
+       while(q.length&&used.has(q[0].name))q.shift();
+       if(!q.length)continue;
+       let e=q.shift();
+       if(result.length+1===limit&&pairs[e.name]&&!used.has(pairs[e.name])&&items.some(x=>x.name===pairs[e.name])){
+         const alternate=items.find(x=>!used.has(x.name)&&!pairs[x.name]);
+         if(alternate)e=alternate;
+       }
+       result.push(e);used.add(e.name);added=true;
+       const partner=items.find(x=>x.name===pairs[e.name]&&!used.has(x.name));
+       if(partner&&result.length<limit){result.push(partner);used.add(partner.name)}
+       if(result.length===limit)break;
+     }
+     if(!added)break;
+   }return result;
+ }
+
  const queues=new Map(groups.map(([,key])=>[key,mix(items.filter(e=>(area==="full"?e.area:area)===key))]));
  if(area!=='full'){
    const byLevel=[0,1,2].map(n=>queues.get(area).filter(e=>e.zones.indexOf(area)===n));
@@ -1019,11 +1042,15 @@ function generate(items,area,n){
 function speak(t){if(!voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='it-IT';speechSynthesis.speak(u)}catch{}}
 let keepScreen=settings.keepScreen!==false, pendingWake=false;function wakeStatus(t){$('wakeStatus').textContent=t}async function lock(){if(!keepScreen||!running||document.hidden||wake||pendingWake)return;if(!navigator.wakeLock){wakeStatus('Non supportato: controlla il blocco automatico di iOS.');return}pendingWake=true;try{let w=await navigator.wakeLock.request('screen');if(!running||!keepScreen||document.hidden){await w.release();return}wake=w;wakeStatus('Schermo mantenuto acceso');w.addEventListener('release',()=>{if(wake===w){wake=null;wakeStatus('Protezione schermo sospesa')}})}catch{wakeStatus('Impossibile mantenere lo schermo acceso')}finally{pendingWake=false}}function unlock(){if(wake){let w=wake;wake=null;w.release().catch(()=>{})}wakeStatus(keepScreen?'Attivo durante l’allenamento':'Disattivato')}
 let favorites=new Set(read('favorites',[])), favoritesOnly=!!settings.favoritesOnly;let startedAt=null, completed=0, pauseMs=null;
+const multiControls=new Map();
+function syncMulti(id,value){const c=multiControls.get(id);if(!c)return;c.value=value;c.summary.textContent=value==='all'?c.allLabel:value.split('|').map(k=>c.options.find(o=>o.value===k)?.text||k).join(' + ');c.summary.setAttribute('aria-label',(id==='bodyPartSelect'?'Zone di allenamento: ':'Livelli di impegno: ')+c.summary.textContent);c.boxes.forEach(b=>b.checked=value==='all'?b.value==='all':value.split('|').includes(b.value));}
+function initMulti(id,apply,current){const old=$(id),options=[...old.options].map(o=>({value:o.value,text:o.textContent}));const root=document.createElement('details');root.className='multi-filter';const summary=document.createElement('summary');summary.setAttribute('aria-label',id==='bodyPartSelect'?'Zone di allenamento':'Livelli di impegno');root.append(summary);const panel=document.createElement('div');panel.className='multi-panel';const boxes=[];for(const o of options){const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.value=o.value;boxes.push(b);l.append(b,document.createTextNode(o.text));panel.append(l);b.onchange=()=>{if(b.value==='all'&&b.checked)boxes.forEach(x=>{if(x!==b)x.checked=false});else if(b.value!=='all'&&b.checked)boxes[0].checked=false;if(!boxes.some(x=>x.checked))boxes[0].checked=true;};}const button=document.createElement('button');button.type='button';button.className='btn-secondary';button.textContent='Applica selezione';panel.append(button);root.append(panel);old.replaceWith(root);multiControls.set(id,{summary,boxes,options,allLabel:options[0].text});root.ontoggle=()=>{if(root.open)syncMulti(id,current())};button.onclick=()=>{let values=boxes.filter(b=>b.checked).map(b=>b.value);let v=values.includes('all')||values.length===options.length-1?'all':values.join('|');apply(v);syncMulti(id,current());root.open=false;};syncMulti(id,current());}
 function mayReplace(){return !['work','rest'].includes(phase)||confirm('Sostituire la sessione in corso?')}
 function load(a,random=false,day=null,approved=false){
- if(!approved&&!mayReplace()){$('bodyPartSelect').value=selected==='full'?'all':selected;return false}
+ a=normalizeZone(a);
+ if(!approved&&!mayReplace()){syncMulti('bodyPartSelect',selected==='full'?'all':selected);return false}
  if(selected!==a){$('exerciseSearch').value='';$('zoneList').scrollTop=0}
- speechSynthesisSafe();completed=0;pauseMs=null;observation=null;startedAt=null;activeSeconds=0;recoverySeconds=0;lastEnergy=0;metSeconds=0;extraRest=0;adaptation="";running=false;unlock();selected=a;assigned=day;setSchedule();let available=pool(a);session=buildSeries(available,sessionSize);$('bodyPartSelect').value=a==='full'?'all':a;idx=0;round=0;phase='ready';remaining=work;render();return true}
+ speechSynthesisSafe();completed=0;pauseMs=null;observation=null;startedAt=null;activeSeconds=0;recoverySeconds=0;lastEnergy=0;metSeconds=0;extraRest=0;adaptation="";running=false;unlock();selected=a;settings.selectedZone=a;save('settings',settings);assigned=day;setSchedule();let available=pool(a);session=buildSeries(available,sessionSize);syncMulti('bodyPartSelect',a==='full'?'all':a);idx=0;round=0;phase='ready';remaining=work;render();return true}
 let listKey='';function render(){updateRemaining();renderPlan();energy();$('quickSummary').textContent=label(selected)+' · '+session.length+' esercizi per serie';let e=session[idx];let visual=phase==='rest'?nextExercise():e;$('demo').hidden=phase==='done'||!visual||!visual.media;if(visual?.media){if($('demoImg').getAttribute('src')!==visual.media){
  const img=$('demoImg');
  img.style.opacity='0';
@@ -1084,15 +1111,15 @@ $('soundBtn').onclick=()=>{sound=!sound;settings.sound=sound;save('settings',set
 for(let [a,l] of circuits){let b=document.createElement('button');b.className='circuit-btn';b.dataset.area=a;b.textContent=l;b.onclick=()=>load(a);$('circuitGrid').append(b)}$('depth').value=depth;
 $('depth').onchange=()=>{if(!mayReplace()){$('depth').value=depth;return}depth=Number($('depth').value);settings.depth=depth;save('settings',settings);load(selected,true,assigned,true)};
 $('shuffleCircuitBtn').onclick=()=>calendar(false);$('shuffleAllBtn').onclick=()=>load('full',true,assigned);$('startBodyPartBtn').onclick=()=>load(selected,true,assigned);
-function renderWeek(){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+week*7);let end=new Date(d);end.setDate(end.getDate()+6);$('weekRangeLabel').textContent=d.toLocaleDateString('it-IT',{day:'numeric',month:'numeric'})+' – '+end.toLocaleDateString('it-IT',{day:'numeric',month:'numeric'});$('weekList').replaceChildren();for(let i=0;i<7;i++){let day=new Date(d);day.setDate(d.getDate()+i);let key=dateKey(day), entry=plan[key]||{area:'',done:false};let row=document.createElement('div');row.className='week-row'+(key===today()?' today':'');let meta=document.createElement('div');meta.className='day-meta';meta.textContent=day.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'numeric'});let sel=document.createElement('select');sel.setAttribute('aria-label','Circuito '+key);for(let [a,l] of [['','Riposo'],...circuits])sel.add(new Option(l,a));sel.value=entry.area;sel.onchange=()=>{if(entry.area!==sel.value)entry.done=false;entry.area=sel.value;c.className='done-check'+(entry.done?' checked':'');c.textContent=entry.done?'✓':'';plan[key]=entry;save('plan',plan)};let b=document.createElement('button');b.className='load-day-btn';b.textContent='Carica';b.onclick=()=>{if(sel.value&&load(sel.value,false,key))calendar(false)};let c=document.createElement('button');c.className='done-check'+(entry.done?' checked':'');c.textContent=entry.done?'✓':'';c.setAttribute('aria-label','Segna completato '+key);c.onclick=()=>{if(!entry.area)return;entry.done=!entry.done;plan[key]=entry;save('plan',plan);renderWeek();renderHistory()};row.append(meta,sel,b,c);$('weekList').append(row)}}
+function renderWeek(){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+week*7);let end=new Date(d);end.setDate(end.getDate()+6);$('weekRangeLabel').textContent=d.toLocaleDateString('it-IT',{day:'numeric',month:'numeric'})+' – '+end.toLocaleDateString('it-IT',{day:'numeric',month:'numeric'});$('weekList').replaceChildren();for(let i=0;i<7;i++){let day=new Date(d);day.setDate(d.getDate()+i);let key=dateKey(day), entry=plan[key]||{area:'',done:false};let row=document.createElement('div');row.className='week-row'+(key===today()?' today':'');let meta=document.createElement('div');meta.className='day-meta';meta.textContent=day.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'numeric'});let sel=document.createElement('select');sel.setAttribute('aria-label','Circuito '+key);for(let [a,l] of [['','Riposo'],...circuits])sel.add(new Option(l,a));for(const a of new Set([entry.area,selected]))if(typeof a==='string'&&a.includes('|'))sel.add(new Option(label(a),a));sel.value=entry.area;sel.onchange=()=>{if(entry.area!==sel.value)entry.done=false;entry.area=sel.value;c.className='done-check'+(entry.done?' checked':'');c.textContent=entry.done?'✓':'';plan[key]=entry;save('plan',plan)};let b=document.createElement('button');b.className='load-day-btn';b.textContent='Carica';b.onclick=()=>{if(sel.value&&load(sel.value,false,key))calendar(false)};let c=document.createElement('button');c.className='done-check'+(entry.done?' checked':'');c.textContent=entry.done?'✓':'';c.setAttribute('aria-label','Segna completato '+key);c.onclick=()=>{if(!entry.area)return;entry.done=!entry.done;plan[key]=entry;save('plan',plan);renderWeek();renderHistory()};row.append(meta,sel,b,c);$('weekList').append(row)}}
 function renderHistory(){let start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));let recent=history.filter(h=>h.date>=dateKey(start)&&h.date<=today());let goal=Math.max(1,Math.min(14,Number(settings.weeklyGoal)||3));$('weeklyStats').textContent=recent.length+' / '+goal+' sessioni · '+Math.round(recent.reduce((a,h)=>a+(Number(h.duration)||0),0)/60)+' min · '+recent.reduce((a,h)=>a+(Number(h.kcal)||0),0)+' kcal stimate registrate';$('goalProgress').max=goal;$('goalProgress').value=Math.min(goal,recent.length);let dates=new Set([...history.map(h=>h.date),...Object.keys(plan).filter(k=>plan[k].done)]), d=new Date(), n=0;if(!dates.has(today()))d.setDate(d.getDate()-1);while(dates.has(dateKey(d))){n++;d.setDate(d.getDate()-1)}$('streakPill').textContent='Streak '+n+' gg';$('historyList').replaceChildren(...history.slice(0,20).map(h=>{let li=document.createElement('li');li.className='history-item';li.textContent=h.name+' · '+h.count+' esercizi'+(h.rounds?' · '+h.rounds+' serie':'')+(h.kcal!=null?' · '+h.kcal+' kcal stimate':'')+' · '+h.date;return li}));if(!history.length)$('historyList').textContent='Nessun allenamento registrato'}
-$('prevWeekBtn').onclick=()=>{week--;renderWeek()};$('nextWeekBtn').onclick=()=>{week++;renderWeek()};$('todayWeekBtn').onclick=()=>{week=0;renderWeek()};document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();lock()}});$('keepScreen').checked=keepScreen;$('keepScreen').onchange=()=>{keepScreen=$('keepScreen').checked;settings.keepScreen=keepScreen;save('settings',settings);if(keepScreen){unlock();lock()}else unlock()};for(const [key,name] of Object.entries(equipmentNames)){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=enabled.has(key);c.onchange=()=>{if(!mayReplace()){c.checked=enabled.has(key);return}if(c.checked)enabled.add(key);else enabled.delete(key);settings.equipment=[...enabled];save('settings',settings);load(selected,false,assigned,true)};l.append(c,document.createTextNode(name));$('equipmentList').append(l)}$('bodyPartSelect').onchange=()=>load($('bodyPartSelect').value==='all'?'full':$('bodyPartSelect').value);
+$('prevWeekBtn').onclick=()=>{week--;renderWeek()};$('nextWeekBtn').onclick=()=>{week++;renderWeek()};$('todayWeekBtn').onclick=()=>{week=0;renderWeek()};document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();lock()}});$('keepScreen').checked=keepScreen;$('keepScreen').onchange=()=>{keepScreen=$('keepScreen').checked;settings.keepScreen=keepScreen;save('settings',settings);if(keepScreen){unlock();lock()}else unlock()};for(const [key,name] of Object.entries(equipmentNames)){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=enabled.has(key);c.onchange=()=>{if(!mayReplace()){c.checked=enabled.has(key);return}if(c.checked)enabled.add(key);else enabled.delete(key);settings.equipment=[...enabled];save('settings',settings);load(selected,false,assigned,true)};l.append(c,document.createTextNode(name));$('equipmentList').append(l)}initMulti('bodyPartSelect',v=>load(v==='all'?'full':v),()=>selected==='full'?'all':selected);
 function downloadFile(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));let a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 function summary(h){return `${h.name} · ${h.date} · ${h.duration!=null?Math.floor(h.duration/60)+' min '+h.duration%60+' s':'Durata non registrata'} · ${h.kcal??'—'} kcal stimate`}
 function tcx(h){if(!h.start||!h.duration)return;let t=new Date(h.start).toISOString();let end=new Date(Date.parse(t)+h.duration*1000).toISOString();let xml=`<?xml version="1.0" encoding="UTF-8"?><TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="Other"><Id>${t}</Id><Lap StartTime="${t}"><TotalTimeSeconds>${h.duration}</TotalTimeSeconds><DistanceMeters>0</DistanceMeters><Calories>${Math.max(0,h.kcal||0)}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track><Trackpoint><Time>${t}</Time></Trackpoint><Trackpoint><Time>${end}</Time></Trackpoint></Track></Lap></Activity></Activities></TrainingCenterDatabase>`;downloadFile('TRAINER-'+h.date+'.tcx',xml,'application/vnd.garmin.tcx+xml')}
 function actions(h,el){el.replaceChildren();let add=(label,fn,disabled=false)=>{let b=document.createElement('button');b.className='btn-secondary';b.textContent=label;b.disabled=disabled;b.onclick=fn;el.append(b)};add('Scarica TCX per Strava',()=>tcx(h),!h.start||!h.duration);add('Apri importazione Strava',()=>window.open('https://www.strava.com/upload/select','_blank','noopener'));add('Apple Salute · condividi riepilogo',async()=>{let text=summary(h);try{if(navigator.share)await navigator.share({text});else if(navigator.clipboard)await navigator.clipboard.writeText(text);else alert(text)}catch(e){if(e.name!=='AbortError')alert(text)}});add('Esporta CSV',()=>downloadFile('TRAINER-'+h.date+'.csv','data,nome,durata_secondi,calorie_stimate,serie\n'+[h.date,h.name,h.duration??'',h.kcal??'',h.rounds??''].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','),'text/csv'));}
 function showExport(h){$('exportSummary').textContent=summary(h);actions(h,$('exportActions'));$('exportDialog').showModal()}
 function renderExports(){let el=$('exportList');el.replaceChildren();if(!history.length)el.textContent='Nessuna attività registrata';for(const h of history){let d=document.createElement('div'),b=document.createElement('button');b.className='btn-secondary';b.textContent=summary(h)+' · Esporta';b.onclick=()=>showExport(h);d.append(b);el.append(d)}}
-$('closeExport').onclick=()=>$('exportDialog').close();$('effort').value=effort;$('effort').onchange=()=>{if((phase==='work'||phase==='rest')&&!confirm('Cambiare il filtro azzera la sessione corrente. Continuare?')){$('effort').value=effort;return}effort=$('effort').value;settings.effort=effort;save('settings',settings);load(selected,false,assigned,true)};$('autoExport').checked=!!settings.autoExport;$('autoExport').onchange=()=>{settings.autoExport=$('autoExport').checked;save('settings',settings)};$('backup').onclick=()=>downloadFile('TRAINER-backup.json',JSON.stringify({history,plan,settings,favorites:[...favorites],learned},null,2),'application/json');
-$('quickConfig').onclick=()=>calendar(true,'quickConfig');$('quickMix').onclick=()=>load(selected,true,assigned);$('weeklyGoal').value=settings.weeklyGoal||3;$('weeklyGoal').onchange=()=>{settings.weeklyGoal=Math.max(1,Math.min(14,Math.round(Number($('weeklyGoal').value)||3)));$('weeklyGoal').value=settings.weeklyGoal;save('settings',settings);renderHistory()};$('favoritesOnly').checked=favoritesOnly;$('favoritesOnly').onchange=()=>{if(!mayReplace()){$('favoritesOnly').checked=favoritesOnly;return}favoritesOnly=$('favoritesOnly').checked;settings.favoritesOnly=favoritesOnly;save('settings',settings);load(selected,true,assigned,true)};for(const id of ['startBodyPartBtn','shuffleCircuitBtn','shuffleAllBtn'])$(id).textContent=$(id).textContent.replace(' (12)','');load('full');renderWeek();renderHistory();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);
+$('closeExport').onclick=()=>$('exportDialog').close();initMulti('effort',v=>{if(!mayReplace())return false;effort=normalizeEffort(v);settings.effort=effort;save('settings',settings);load(selected,false,assigned,true);return true},()=>effort);$('autoExport').checked=!!settings.autoExport;$('autoExport').onchange=()=>{settings.autoExport=$('autoExport').checked;save('settings',settings)};$('backup').onclick=()=>downloadFile('TRAINER-backup.json',JSON.stringify({history,plan,settings,favorites:[...favorites],learned},null,2),'application/json');
+$('quickConfig').onclick=()=>calendar(true,'quickConfig');$('quickMix').onclick=()=>load(selected,true,assigned);$('weeklyGoal').value=settings.weeklyGoal||3;$('weeklyGoal').onchange=()=>{settings.weeklyGoal=Math.max(1,Math.min(14,Math.round(Number($('weeklyGoal').value)||3)));$('weeklyGoal').value=settings.weeklyGoal;save('settings',settings);renderHistory()};$('favoritesOnly').checked=favoritesOnly;$('favoritesOnly').onchange=()=>{if(!mayReplace()){$('favoritesOnly').checked=favoritesOnly;return}favoritesOnly=$('favoritesOnly').checked;settings.favoritesOnly=favoritesOnly;save('settings',settings);load(selected,true,assigned,true)};for(const id of ['startBodyPartBtn','shuffleCircuitBtn','shuffleAllBtn'])$(id).textContent=$(id).textContent.replace(' (12)','');load(normalizeZone(settings.selectedZone));renderWeek();renderHistory();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);
 </script></body></html>
