@@ -7,7 +7,7 @@
 <meta content="#f2f2f7" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<title>TRAINER 6.9.1</title>
+<title>TRAINER 6.9.2</title>
 <style>
     :root {
       --bg: #f2f2f7;
@@ -625,7 +625,7 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--separator);bo
  <div class="menu-head">
   <div class="menu-top">
    <button id="calendarBack" type="button">‹ Allenamento</button>
-   <span>TRAINER 6.9.1</span>
+   <span>TRAINER 6.9.2</span>
   </div>
   <nav aria-label="Sezioni del menu" id="menuSwitch">
    <button id="circuitTab" type="button" aria-controls="configSettings" aria-pressed="true">Circuito</button>
@@ -691,18 +691,15 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--separator);bo
     <label class="screen-option"><input id="guardHR" type="checkbox">Usa anche la zona BPM</label>
    </div>
    <div id="bpmFields">
-    <label class="field">Impostazione cardio<select id="hrZoneMode"><option value="manual">BPM personalizzati</option><option value="percent">Zona percentuale FC max</option></select></label>
-    <div id="hrPercentFields" hidden>
-      <label class="field">FC massima personale (BPM)<input id="hrMaxInput" type="number" inputmode="numeric" min="80" max="240" step="1" placeholder="Inserisci FC max nota"></label>
-      <label class="field">Zona cardio <input id="hrZoneSlider" type="range" min="1" max="5" step="1" value="2" aria-label="Zona cardio da 1 a 5"></label>
-      <div class="hr-zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-      <p id="hrZoneSummary" class="menu-note" role="status"></p>
-      <p class="menu-note">FC max personale, non stimata automaticamente. Le zone 4 e 5 non aumentano automaticamente lo sforzo; la zona 5 non è un obiettivo da mantenere per tutta la sessione. Le zone non sono una prescrizione medica.</p>
-    </div>
-    <div class="menu-pair">
-     <label class="field">BPM minimo<input id="hrLow" type="number" min="40" max="200"></label>
-     <label class="field">BPM massimo<input id="hrHigh" type="number" min="41" max="220"></label>
-    </div>
+    <label class="field">Età (anni)<input id="hrAgeInput" type="number" inputmode="numeric" min="18" max="100" step="1" placeholder="Inserisci l’età"></label>
+    <p id="hrMaxSummary" class="menu-note" role="status"></p>
+    <label class="field">Zona cardio <input id="hrZoneSlider" type="range" min="1" max="5" step="1" value="2" aria-label="Zona cardio da 1 a 5"></label>
+    <div class="hr-zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    <p id="hrZoneSummary" class="menu-note" role="status"></p>
+    <details class="menu-fold"><summary>FC max personale (facoltativa)</summary>
+      <label class="field">FC max nota (BPM)<input id="hrMaxInput" type="number" inputmode="numeric" min="80" max="240" step="1" placeholder="Lascia vuoto per usare la stima"></label>
+    </details>
+    <p class="menu-note">FC max stimata = 220 − età. È una stima indicativa, non un limite clinico. Le zone 4 e 5 non aumentano automaticamente lo sforzo. In caso di patologie cardiache o farmaci che influenzano la frequenza, chiedi al medico quale fascia usare.</p>
     <label class="field">Tempo di lavoro cedibile al recupero (%)<input id="timeTolerance" type="number" min="0" max="20"></label>
    </div>
    <label class="field weight-field">Peso per la stima delle calorie (kg)<input id="weightInput" inputmode="decimal" max="350" min="20" placeholder="Inserisci il peso" step="0.1" type="number"></label>
@@ -881,13 +878,13 @@ function updateRemaining(){
  $('totalRemaining').textContent=clock(Math.max(0,Math.ceil(t)));
  $('progressFill').style.width=(phase==='done'?100:plannedSeconds()?100*clamp(1-t/plannedSeconds(),0,1):0)+'%';
 }
-function energy(){let actual=kcal(), total=rawKcal(session.reduce((n,e)=>n+met(e)*work,0)*rounds+Math.max(0,plannedSeconds()-session.length*rounds*work)*1.5);$('kcalActual').textContent=actual??'—';$('kcalTotal').textContent=total===null?'—':Math.round(total);let h=hr();$('adaptiveStatus').textContent=mode()==='classic'?'':(mode()==='bpm'?(zoneRequiresMax()?'Imposta FC max':'Target '+(settings.hrZoneMode==='percent'?'Z'+settings.hrZone+' · ':'')+settings.hrLow+'–'+settings.hrHigh+' BPM'):'Target '+(actual??'—')+'/'+settings.targetKcal+' kcal')+(guard()?' · '+(h===null?'Cardio non disponibile':h+' BPM'):'')+(adaptation?' · '+adaptation:'');}
+function energy(){let actual=kcal(), total=rawKcal(session.reduce((n,e)=>n+met(e)*work,0)*rounds+Math.max(0,plannedSeconds()-session.length*rounds*work)*1.5);$('kcalActual').textContent=actual??'—';$('kcalTotal').textContent=total===null?'—':Math.round(total);let h=hr();$('adaptiveStatus').textContent=mode()==='classic'?'':(mode()==='bpm'?(zoneRequiresMax()?'Imposta età / FC max':'Target Z'+settings.hrZone+' · '+settings.hrLow+'–'+settings.hrHigh+' BPM'):'Target '+(actual??'—')+'/'+settings.targetKcal+' kcal')+(guard()?' · '+(h===null?'Cardio non disponibile':h+' BPM'):'')+(adaptation?' · '+adaptation:'');}
 function accrue(until){if(running&&lastEnergy&&['work','rest'].includes(phase)){let seconds=Math.max(0,(Math.min(until,deadline)-lastEnergy)/1000);if(phase==='work'){activeSeconds+=seconds;metSeconds+=seconds*met(session[idx])}else{recoverySeconds+=seconds;metSeconds+=seconds*1.5}}lastEnergy=until;energy()}
 function chooseExercise(){if(mode()==='classic')return;let e=session[idx], h=hr(), direction=0; if(guard()&&(h===null||zoneRequiresMax())){adaptation='In attesa del cardio';return}if(guard()&&h>settings.hrHigh){direction=-1}else if(guard()&&h<settings.hrLow-5&&activeSeconds>=60&&mode()==='bpm'){direction=1}else if(mode()==='kcal'&&weight>0){let elapsed=activeSeconds+recoverySeconds, planned=plannedSeconds(), actual=rawKcal(metSeconds);let expected=settings.targetKcal*Math.min(1,(elapsed+work)/Math.max(1,planned));let projected=actual+rawKcal(met(e)*work);direction=projected<expected-3?1:projected>expected+3?-1:0;if(guard()&&h>=settings.hrHigh-5)direction=Math.min(0,direction)}if(!direction&&guard()&&h!==null){let p=prediction(e,h);if(p!==null&&p>settings.hrHigh+3)direction=-1;else if(mode()==='bpm'&&p!==null&&p<settings.hrLow-5&&h<settings.hrLow&&activeSeconds>=60)direction=1}if(direction>0&&(!allowCardioIncrease()||workNow<work))direction=0;if(!direction){adaptation='Intensità mantenuta';return}if(workNow!==work){adaptation='Lavoro ridotto a '+workNow+' s';return}if(pairs[e.name]){adaptation='Coppia mantenuta';return}let candidates=mix(pool(selected)).filter(x=>!pairs[x.name]&&(selected==='full'?x.area===e.area:selected.split('|').some(k=>matchesZone(e,k)&&matchesZone(x,k)))&&!session.includes(x)&&rank(x)===rank(e)+direction&&x.name!==session[(idx+session.length-1)%session.length]?.name);if(guard()&&h!==null&&learningEnabled()){let target=(settings.hrLow+settings.hrHigh)/2;let known=candidates.filter(x=>prediction(x,h)!==null&&prediction(x,h)<=settings.hrHigh);if(known.length)candidates=known.sort((a,b)=>Math.abs(prediction(a,h)-target)-Math.abs(prediction(b,h)-target));else candidates=candidates.filter(x=>prediction(x,h)===null||prediction(x,h)<=settings.hrHigh);if(direction>0&&h>=settings.hrHigh-5)candidates=[]}if(candidates.length){session[idx]=candidates[0];adaptation='Intensità '+(direction>0?'aumentata':'ridotta')}else adaptation='Nessuna alternativa compatibile'}
 function recoveryLength(){
  const gap=schedule.rests[atStep()];
  const h=hr();
- if(!guard()||h===null||h<=settings.hrHigh||idx===session.length-1)return gap;
+ if(!guard()||zoneRequiresMax()||h===null||h<=settings.hrHigh||idx===session.length-1)return gap;
  const allowance=Math.max(0,Math.floor(plannedSeconds()*settings.timeTolerance/100)-extraRest);
  debit=Math.min(10,allowance,work-5);
  extraRest+=debit;
@@ -895,39 +892,41 @@ function recoveryLength(){
  return gap+debit
 }
 function cardioHold(){let h=hr();if(!guard()||h===null||h<=cardioPauseLimit()||phase!=='work')return false;observation=null;pauseMs=Math.max(0,deadline-Date.now());running=false;unlock();speechSynthesisSafe();adaptation='Pausa cardio: recupera prima di riprendere';render();return true}
-for(const [id,key,def,min,max] of [['hrLow','hrLow',120,40,240],['hrHigh','hrHigh',145,41,240],['targetKcal','targetKcal',200,1,2000],['timeTolerance','timeTolerance',5,0,20]]){settings[key]=Math.max(min,Math.min(max,Number.isFinite(Number(settings[key]??def))?Number(settings[key]??def):def));$(id).value=settings[key];$(id).onchange=()=>{settings[key]=Math.max(min,Math.min(max,$(id).value===''?def:Math.round(Number($(id).value))));if(settings.hrHigh<=settings.hrLow){settings.hrLow=Math.min(settings.hrLow,239);settings.hrHigh=settings.hrLow+1;$('hrLow').value=settings.hrLow;}$('hrHigh').value=settings.hrHigh;$(id).value=settings[key];if((key==='hrLow'||key==='hrHigh')&&settings.hrZoneMode!=='percent')settings.hrManual=[settings.hrLow,settings.hrHigh];save('settings',settings);energy()}}
+for(const [id,key,def,min,max] of [['targetKcal','targetKcal',200,1,2000],['timeTolerance','timeTolerance',5,0,20]]){
+ const initial=Number(settings[key]??def);settings[key]=clamp(Number.isFinite(initial)?initial:def,min,max);
+ $(id).value=settings[key];$(id).onchange=()=>{const v=Number($(id).value);settings[key]=clamp($(id).value===''||!Number.isFinite(v)?def:Math.round(v),min,max);$(id).value=settings[key];save('settings',settings);energy()}
+}
 const hrZones=[['Molto leggera',50,60],['Leggera',60,70],['Moderata',70,80],['Intensa',80,90],['Massima',90,100]];
 const validMax=n=>Number.isInteger(n)&&n>=80&&n<=240;
-settings.hrZone=Math.max(1,Math.min(5,Math.round(Number(settings.hrZone)||2)));
-settings.hrMax=validMax(Number(settings.hrMax))?Number(settings.hrMax):null;
-settings.hrZoneMode=settings.hrZoneMode==='percent'?'percent':'manual';
-if(!Array.isArray(settings.hrManual)||settings.hrManual.length!==2)settings.hrManual=[settings.hrLow,settings.hrHigh];
+const validAge=n=>Number.isInteger(n)&&n>=18&&n<=100;
+function estimateHRMax(age){return validAge(age)?220-age:null}
+settings.hrZone=clamp(Math.round(Number(settings.hrZone)||2),1,5);
+settings.hrAge=validAge(Number(settings.hrAge))?Number(settings.hrAge):null;
+// Preserve a previously entered FC max if present. Never infer age from old BPM limits.
+const previousMax=Object.prototype.hasOwnProperty.call(settings,'hrMaxOverride')?settings.hrMaxOverride:settings.hrMax;
+settings.hrMaxOverride=validMax(Number(previousMax))?Number(previousMax):null;
+delete settings.hrZoneMode;delete settings.hrManual;
+function effectiveHRMax(){return validMax(settings.hrMaxOverride)?settings.hrMaxOverride:estimateHRMax(settings.hrAge)}
 function zoneBounds(max,z){const [,lo,hi]=hrZones[z-1];return [Math.round(max*lo/100),Math.round(max*hi/100)]}
 function applyHRZone(){
- const percent=settings.hrZoneMode==='percent',valid=validMax(settings.hrMax);
- $('hrZoneMode').value=settings.hrZoneMode;$('hrPercentFields').hidden=!percent;
- $('hrZoneSlider').value=settings.hrZone;$('hrMaxInput').value=settings.hrMax??'';
+ const max=effectiveHRMax(),valid=validMax(max),override=validMax(settings.hrMaxOverride);
+ settings.hrMax=valid?max:null;
+ $('hrAgeInput').value=settings.hrAge??'';$('hrMaxInput').value=settings.hrMaxOverride??'';
+ $('hrZoneSlider').value=settings.hrZone;
  const [name,lo,hi]=hrZones[settings.hrZone-1];
  $('hrZoneSlider').setAttribute('aria-valuetext','Zona '+settings.hrZone+' · '+lo+'–'+hi+'%');
- $('hrZoneSummary').textContent='Z'+settings.hrZone+' · '+name+' · '+lo+'–'+hi+'% FC max'+(valid?' · '+zoneBounds(settings.hrMax,settings.hrZone).join('–')+' BPM':' · inserisci FC max');
- if(percent&&valid){[settings.hrLow,settings.hrHigh]=zoneBounds(settings.hrMax,settings.hrZone)}
- $('hrLow').disabled=percent;$('hrHigh').disabled=percent;
- $('hrLow').value=settings.hrLow;$('hrHigh').value=settings.hrHigh;
+ $('hrMaxSummary').textContent=valid?'FC max '+(override?'personale':'stimata')+': '+max+' BPM':'Inserisci l’età o la FC max nota.';
+ $('hrZoneSummary').textContent='Z'+settings.hrZone+' · '+name+' · '+lo+'–'+hi+'% FC max'+(valid?' · '+zoneBounds(max,settings.hrZone).join('–')+' BPM':'');
+ if(valid){[settings.hrLow,settings.hrHigh]=zoneBounds(max,settings.hrZone)}else{settings.hrLow=null;settings.hrHigh=null}
  save('settings',settings);energy();
 }
-$('hrLow').max=239;$('hrHigh').max=240;
-$('hrZoneMode').onchange=()=>{
- if(['work','rest'].includes(phase)){$('hrZoneMode').value=settings.hrZoneMode;return}const next=$('hrZoneMode').value;
- if(next==='percent'&&settings.hrZoneMode!=='percent'){settings.hrManual=[settings.hrLow,settings.hrHigh]}
- if(next==='manual'&&settings.hrZoneMode==='percent'){[settings.hrLow,settings.hrHigh]=settings.hrManual}
- settings.hrZoneMode=next==='percent'?'percent':'manual';applyHRZone();
-};
-$('hrMaxInput').onchange=()=>{if(['work','rest'].includes(phase)){$('hrMaxInput').value=settings.hrMax??'';return}const v=Number($('hrMaxInput').value);settings.hrMax=validMax(v)?v:null;applyHRZone()};
-$('hrZoneSlider').oninput=()=>{if(['work','rest'].includes(phase)){$('hrZoneSlider').value=settings.hrZone;return}settings.hrZone=Math.max(1,Math.min(5,Math.round(Number($('hrZoneSlider').value)||2)));applyHRZone()};
-function zoneRequiresMax(){return settings.hrZoneMode==='percent'&&!validMax(settings.hrMax)}
-function cardioPauseLimit(){return settings.hrZoneMode==='percent'&&validMax(settings.hrMax)?Math.min(settings.hrHigh+10,settings.hrMax):settings.hrHigh+10}
-function allowCardioIncrease(){return !(settings.hrZoneMode==='percent'&&settings.hrZone>=4)}
-$('targetMode').value=mode();$('targetMode').onchange=()=>{settings.targetMode=$('targetMode').value;updateTargetFields();adaptation='';save('settings',settings);energy()};$('guardHR').checked=!!settings.guardHR;$('guardHR').onchange=()=>{settings.guardHR=$('guardHR').checked;updateTargetFields();save('settings',settings);energy()};
+$('hrAgeInput').onchange=()=>{if(['work','rest'].includes(phase)){$('hrAgeInput').value=settings.hrAge??'';return}const v=Number($('hrAgeInput').value);settings.hrAge=validAge(v)?v:null;applyHRZone()};
+$('hrMaxInput').onchange=()=>{if(['work','rest'].includes(phase)){$('hrMaxInput').value=settings.hrMaxOverride??'';return}const v=Number($('hrMaxInput').value);settings.hrMaxOverride=validMax(v)?v:null;applyHRZone()};
+$('hrZoneSlider').oninput=()=>{if(['work','rest'].includes(phase)){$('hrZoneSlider').value=settings.hrZone;return}settings.hrZone=clamp(Math.round(Number($('hrZoneSlider').value)||2),1,5);applyHRZone()};
+function zoneRequiresMax(){return !validMax(effectiveHRMax())}
+function cardioPauseLimit(){return zoneRequiresMax()?Infinity:Math.min(settings.hrHigh+10,effectiveHRMax())}
+function allowCardioIncrease(){return !zoneRequiresMax()&&settings.hrZone<4}
+$('targetMode').value=mode();$('targetMode').onchange=()=>{if(['work','rest'].includes(phase)){$('targetMode').value=mode();return}settings.targetMode=$('targetMode').value;updateTargetFields();adaptation='';save('settings',settings);energy()};$('guardHR').checked=!!settings.guardHR;$('guardHR').onchange=()=>{if(['work','rest'].includes(phase)){$('guardHR').checked=!!settings.guardHR;return}settings.guardHR=$('guardHR').checked;updateTargetFields();save('settings',settings);energy()};
 $('connectHR').onclick=async()=>{if(!navigator.bluetooth){$('hrConnection').textContent='Bluetooth Web non supportato su questo browser';return}if(hrDevice?.gatt?.connected){hrDevice.gatt.disconnect();return} $('connectHR').disabled=true;try{hrDevice=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});let server=await hrDevice.gatt.connect(), service=await server.getPrimaryService('heart_rate'), c=await service.getCharacteristic('heart_rate_measurement');hrSamples=[];const source=hrDevice;c.addEventListener('characteristicvaluechanged',e=>{if(source!==hrDevice)return;let d=e.target.value;if(d.byteLength<2||((d.getUint8(0)&1)&&d.byteLength<3))return;ingestHR(d.getUint8(0)&1?d.getUint16(1,true):d.getUint8(1));energy()});await c.startNotifications();$('hrConnection').textContent='Fascia connessa';$('connectHR').textContent='Disconnetti fascia';hrDevice.addEventListener('gattserverdisconnected',()=>{if(hrDevice!==source)return;$('connectHR').textContent='Connetti fascia Bluetooth';observation=null;hrSamples=[];$('hrConnection').textContent='Fascia disconnessa';energy()})}catch(e){$('hrConnection').textContent='Connessione non riuscita: '+e.message;if(hrDevice?.gatt?.connected)hrDevice.gatt.disconnect()}finally{$('connectHR').disabled=false}};
 $('weightInput').value=weight||'';$('weightInput').onchange=()=>{let n=Number($('weightInput').value);weight=n>=20&&n<=350?n:0;$('weightInput').value=weight||'';settings.weight=weight;save('settings',settings);energy()};
 const menuPanels={circuitTab:'configSettings',timerTab:'timePanel',diaryTab:'diaryPanel'};
@@ -1133,7 +1132,7 @@ function advance(base=Date.now(),skipped=false){
  deadline=base+remaining*1000;render()
 }
 function tick(){if(!running)return;let now=Date.now();while(running&&now>=deadline)advance(deadline);if(running){accrue(now);let n=Math.max(0,Math.ceil((deadline-now)/1000));if(n!==remaining){remaining=n;updateRemaining();if(n>=1&&n<=3)beep('count');$('timerDisplay').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}cardioHold()}}setInterval(tick,200);
-$('startPauseBtn').onclick=()=>{initAudio();if(running){observation=null;tick();if(!running)return;pauseMs=Math.max(0,deadline-Date.now());running=false;unlock();speechSynthesisSafe();render();return}if(phase==='done')load(selected);if(!session.length)return;if(mode()==='kcal'&&!weight){alert('Inserisci il peso nel menu per stimare le calorie.');return}if(guard()&&zoneRequiresMax()){alert('Inserisci la FC massima personale o scegli BPM personalizzati.');return}if(guard()&&hr()!==null&&hr()>cardioPauseLimit()){alert('Recupera prima di riprendere.');return}if(!startedAt)startedAt=new Date().toISOString();running=true;lastEnergy=Date.now();if(phase==='ready')advance();else{deadline=Date.now()+(pauseMs??remaining*1000);pauseMs=null;adaptation='';speak(phase==='rest'?'Recupero':session[idx].name)}lock();render()};function speechSynthesisSafe(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+$('startPauseBtn').onclick=()=>{initAudio();if(running){observation=null;tick();if(!running)return;pauseMs=Math.max(0,deadline-Date.now());running=false;unlock();speechSynthesisSafe();render();return}if(phase==='done')load(selected);if(!session.length)return;if(mode()==='kcal'&&!weight){alert('Inserisci il peso nel menu per stimare le calorie.');return}if(guard()&&zoneRequiresMax()){alert('Inserisci l’età o una FC max personale prima di avviare la modalità cardio.');return}if(guard()&&hr()!==null&&hr()>cardioPauseLimit()){alert('Recupera prima di riprendere.');return}if(!startedAt)startedAt=new Date().toISOString();running=true;lastEnergy=Date.now();if(phase==='ready')advance();else{deadline=Date.now()+(pauseMs??remaining*1000);pauseMs=null;adaptation='';speak(phase==='rest'?'Recupero':session[idx].name)}lock();render()};function speechSynthesisSafe(){if('speechSynthesis'in window)speechSynthesis.cancel()}
 $('skipBtn').onclick=()=>{if(!running)return;observation=null;initAudio();advance(Date.now(),true)};$('resetBtn').onclick=()=>{if(phase==='done'){load(selected,true,assigned);return}performedNames.clear();debit=0;workNow=work;completed=0;pauseMs=null;observation=null;startedAt=null;activeSeconds=0;recoverySeconds=0;lastEnergy=0;metSeconds=0;extraRest=0;adaptation="";running=false;unlock();speechSynthesisSafe();idx=0;round=0;phase='ready';remaining=work;render()};$('voiceBtn').onclick=()=>{voice=!voice;settings.voice=voice;save('settings',settings);if(voice)speak('Voce attiva');else speechSynthesisSafe();render()};
 $('autoPlan').onclick=()=>planningChange({planMode:'total'});
 $('manualPlan').onclick=()=>planningChange({planMode:'series',rounds:limitRounds(settings.rounds)});
