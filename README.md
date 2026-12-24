@@ -32,11 +32,13 @@ Per le zone cardio 4 e 5, TRAINER evita gli aumenti automatici di intensità.
 
 Le sostituzioni rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
-## Modalità Focus · 7.0.1
+## Modalità Focus · 7.0.2
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |
 | ![Timer dello squat sumo con avanzamento della serie](docs/lavoro.png) | ![Conto alla rovescia e anteprima dell’esercizio successivo](docs/recupero.png) |
+
+Dopo **Avvia** hai 10 secondi per prendere posizione guardando la foto del primo esercizio. Puoi scegliere **Inizia subito** oppure **Annulla**. La preparazione è esclusa dal tempo e dalle kcal della sessione.
 
 All’avvio, il timer entra in primo piano e la foto compare con una breve dissolvenza. La transizione rispetta la preferenza di sistema per il movimento ridotto e non si ripete alla ripresa.
 

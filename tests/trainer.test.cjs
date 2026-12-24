@@ -14,7 +14,7 @@ function element() {
     children: [], dataset: {}, value: '', textContent: '', style: {},
     classList: { toggle() {} },
     after(child) { child.previousElementSibling = this; },
-    focus() {}, addEventListener() {},
+    showModal(){this.open=true}, close(){this.open=false}, focus() {}, addEventListener() {},
     append(...items) { this.children.push(...items); },
     prepend(item) { this.children.unshift(item); },
     replaceWith(item) { this.replacement = item; },
@@ -38,7 +38,7 @@ function boot(saved = {}, storageFull = false, language = 'it-IT', firstVisit = 
   }
   const main = element();
   const context = vm.createContext({
-    assert, navigator: {language}, setInterval() {}, confirm: () => false, alert() {},
+    assert, navigator: {language}, setInterval() {}, clearInterval() {}, confirm: () => false, alert() {},
     window: { scrollTo() {} },
     localStorage: {
       getItem: key => saved[key] ?? null,
@@ -62,7 +62,7 @@ function boot(saved = {}, storageFull = false, language = 'it-IT', firstVisit = 
     Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
     const click = id => $(id).onclick();
     const jump = (time = deadline) => { now = time; tick() };
-    const start = () => click('startPauseBtn');
+    const start = () => {click('startPauseBtn');if(preparation)click('prepNow')};
     const reset = () => click('resetBtn');
     const skip = () => click('skipBtn');
   `);
@@ -349,4 +349,17 @@ test('Focus entrance only runs on a fresh start with motion allowed', () => {
     reset();motion=false;start();assert.equal(animations.length,5);assert(running);
     reset();motion=true;start();assert.equal(animations.length,10);
   `);
+});
+
+test('Ten seconds of preparation are cancellable, unbilled and never replay on resume',()=>{
+ boot()(`
+  click('startPauseBtn');assert.equal($('prepTime').textContent,'10');
+  now+=9000;prepTick();assert.equal($('prepTime').textContent,'1');
+  assert(!running&&!startedAt);assert.equal(metSeconds,0);
+  click('prepCancel');now+=2000;prepTick();assert(!running&&!preparation);
+  click('startPauseBtn');const first=preparation.first;
+  now+=10000;prepTick();assert(running&&session[0]===first);
+  assert.equal(deadline-now,work*1000);assert.equal(activeSeconds,0);
+  click('fPause');click('fPause');assert(!preparation&&running);
+ `);
 });
