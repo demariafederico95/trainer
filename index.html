@@ -7,8 +7,8 @@
 <meta content="#f2f2f7" name="theme-color" media="(prefers-color-scheme: light)"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<meta name="trainer-version" content="7.0.4"/>
-<title>TRAINER 7.0.4</title>
+<meta name="trainer-version" content="7.0.5"/>
+<title>TRAINER 7.0.5</title>
 <link href="manifest.webmanifest" rel="manifest"/>
 <link href="icon-180.png" rel="apple-touch-icon"/>
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1321"/>
@@ -313,6 +313,11 @@ dialog::backdrop {background:#071526a6}
  #fPhase,#fNextLabel,#fArea{transition:color .22s}
  #fList:not([hidden]){animation:panelRise .18s ease-out}
 }
+#coffeeFooter{text-align:center;padding:8px 0 16px}
+#coffeeLink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;background:var(--tint);color:var(--accent);border:1px solid var(--line);border-radius:14px;font-weight:650;text-decoration:none}
+#coffeeLink:active{background:var(--tabs)}
+#coffeeLink:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#coffeeNote{margin:8px auto 0;color:var(--secondary);font-size:.82rem;max-width:34ch}
 </style>
 </head>
 <body>
@@ -458,7 +463,7 @@ dialog::backdrop {background:#071526a6}
  <div class="menu-head">
   <div class="menu-top">
    <button id="calendarBack" type="button">‹ Allenamento</button>
-   <span>TRAINER 7.0.4</span>
+   <span>TRAINER 7.0.5</span>
   </div>
   <nav aria-label="Sezioni del menu" id="menuSwitch">
    <button id="circuitTab" type="button" aria-controls="configSettings" aria-pressed="true">Circuito</button>
@@ -575,6 +580,12 @@ dialog::backdrop {background:#071526a6}
 </details></section>
 <section class="card"><details id="exportsPanel"><summary>Esporta attività</summary><label class="screen-option"><input id="autoExport" type="checkbox"/> Proponi esportazione a fine allenamento</label><div id="exportList"></div><button class="btn-secondary" id="backup">Backup dati locali (JSON)</button><p>Il link esterno apre la pagina di importazione di Strava. Carichi tu il file TCX. La condivisione invia solo il riepilogo alla destinazione che scegli. TRAINER è indipendente dai servizi citati. Il backup include dati personali e profili cardio. Conservalo in modo riservato.</p></details></section>
  </div>
+ <footer id="coffeeFooter">
+  <a id="coffeeLink" href="https://paypal.me/FedericoDemaria?locale.x=it_IT&amp;country.x=IT" target="_blank" rel="noopener noreferrer" aria-describedby="coffeeNote">
+   <span aria-hidden="true">☕</span><span>Offrimi un caffè</span>
+  </a>
+  <p id="coffeeNote">Contributo facoltativo su PayPal. TRAINER resta gratuita per tutti.</p>
+ </footer>
 </div>
 <dialog id="exportDialog" aria-labelledby="exportTitle"><h2 id="exportTitle">Riepilogo attività</h2><p id="exportSummary"></p><div id="exportActions"></div><button class="btn-secondary" id="closeExport">Chiudi</button></dialog>
 </div>
@@ -3308,6 +3319,8 @@ if (typeof location !== 'undefined' && location.protocol !== 'file:') {
 function bundledData() {
   return {
     uiEN: {
+      "Offrimi un caffè": "Buy me a coffee",
+      "Contributo facoltativo su PayPal. TRAINER resta gratuita per tutti.": "Optional contribution via PayPal. TRAINER stays free for everyone.",
       "Prima di iniziare": "Before you start",
       "Privacy e dati": "Privacy and data",
       "TRAINER salva su questo dispositivo preferenze, peso, età, diario, profili cardio e versione accettata. Non invia i dati di allenamento al gestore. Puoi eliminarli cancellando i dati del sito. Proteggi i backup e i file che condividi.": "TRAINER stores preferences, weight, age, workout history, heart rate profiles and the accepted version on this device. It does not send workout data to the operator. Clear site data to delete local records. Protect backups and shared files.",

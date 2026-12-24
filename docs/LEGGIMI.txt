@@ -1,9 +1,9 @@
-TRAINER 7.0.4 · 279 esercizi con fotografie statiche
+TRAINER 7.0.5 · 279 esercizi con fotografie statiche
 
-Adattamento in 7.0.4
+Adattamento in 7.0.5
 Le calorie senza controllo cardio usano solo la proiezione energetica. Con la zona cardio attiva, la disponibilità e l’età dei campioni vengono controllate di nuovo alla partenza. Una previsione elevata può richiedere un livello più leggero. Le scelte manuali nel recupero non vengono aumentate automaticamente. Il lavoro già accorciato per recupero extra non viene modificato una seconda volta.
 
-Adaptive training in 7.0.4
+Adaptive training in 7.0.5
 Calorie-only decisions use the energy projection without heart rate settings. With zone control on, the app checks signal freshness again at the start. A high forecast can request an easier movement. A manual recovery choice is never automatically increased. Intervals shortened to offset extra rest are not adjusted twice.
 
 Al primo accesso leggi le avvertenze e accetta le condizioni per proseguire. Puoi rileggerle dal menu. La scelta vale per questo browser fino alla cancellazione dei dati o alla modifica delle condizioni. Vedi anche ../NOTICE.txt.
