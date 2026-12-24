@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = 'trainer:' + scope + ':';
-const cacheName = prefix + '6.9.8';
+const cacheName = prefix + '7.0';
 const resources = ['index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
   .map(file => new URL(file, scope).href);
 const home = resources[0];

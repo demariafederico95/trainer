@@ -308,3 +308,30 @@ test('First visit, decline, accept, local persistence, review and changed revisi
  boot(saved,false,'it',true)("assert(!termsAccepted && $('trainerContent').hidden)");
  boot({},true,'it',true)(" $('termsCheck').checked=true;click('acceptTerms');assert(termsAccepted&&!$('storageNotice').hidden)");
 });
+
+test('Focus preserves filters, time, energy and the recovery preview', () => {
+  boot()(`
+    settings.targetMode='classic';bodyweightOnly=true;effort='medium|high';load('legs|arms');
+    const choices=pool(selected).filter(x=>x.effort==='high'&&!pairs[x.name]);
+    assert(choices.length>=2);session[0]=choices[0];session[1]=choices[1];
+    start();assert(focusVisible);assert.equal($('fSteps').children.length,session.length);
+    const end=deadline;jump(now+3000);const spent=metSeconds;assert(spent>0);
+    assert(swapExercise());assert.notEqual(session[0],choices[0]);assert(pool(selected).includes(session[0]));
+    assert.equal(deadline,end);assert.equal(metSeconds,spent);
+    jump(end-5000);assert.equal($('focusView').dataset.state,'last');jump();
+    assert.equal(phase,'rest');assert.equal($('fPhoto').alt,session[1].title);
+    assert(swapExercise());const repl=session[1];jump();assert.equal(session[idx],repl);
+    click('fPause');assert(!running);click('fPause');assert(running);
+    reset();assert(!focusVisible);
+  `);
+});
+
+test('Focus displays cardio hold and hides stale readings', () => {
+  boot()(`
+    settings.targetMode='bpm';settings.hrAge=45;settings.hrZone=3;applyHRZone();
+    start();assert($('fSensor').hidden);
+    for(let i=0;i<3;i++){ingestHR(160);tick();now+=2000}
+    assert.equal($('focusView').dataset.state,'hold');assert(!$('fZones').hidden);
+    now+=21000;focusTick();assert($('fSensor').hidden);
+  `);
+});

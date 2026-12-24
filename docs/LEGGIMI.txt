@@ -1,7 +1,7 @@
-TRAINER 6.9.8 · 279 esercizi con fotografie statiche
+TRAINER 7.0 · 279 esercizi con fotografie statiche
 
-Al primo accesso leggi le avvertenze e accetta le condizioni per proseguire. Puoi rileggerle dal menu. La scelta vale per questo browser fino alla cancellazione dei dati o alla modifica delle condizioni. Vedi anche NOTICE.txt.
-Il timer mostra le kcal accumulate. Sotto i comandi trovi solo il totale stimato per la sessione.
+Al primo accesso leggi le avvertenze e accetta le condizioni per proseguire. Puoi rileggerle dal menu. La scelta vale per questo browser fino alla cancellazione dei dati o alla modifica delle condizioni. Vedi anche ../NOTICE.txt.
+Il timer mostra le kcal accumulate. Nella schermata iniziale sotto i comandi trovi solo il totale stimato per la sessione.
 
 Stime energetiche della versione 6.9.7
 Ogni esercizio contiene un valore MET, una famiglia di movimento (kind) e il codice dell’attività di riferimento (metRef). Fonte dei valori di base, 2024 Adult Compendium of Physical Activities, https://pacompendium.com/ . Le corrispondenze con i 279 esercizi sono scelte di TRAINER per analogia. Il Compendium non ha validato l’app. Diverse varianti possono condividere il valore. Le calorie totali comprendono il metabolismo a riposo e possono differire dalle calorie attive indicate da altri dispositivi.
