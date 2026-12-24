@@ -1,4 +1,4 @@
-179 foto statiche generate, indicative e non validate da un professionista.
+279 foto statiche generate, indicative e non validate da un professionista.
 0. Squat — legs, core
 1. Affondi alternati — legs, core, cardio
 2. Ponte glutei — legs, core
@@ -178,3 +178,104 @@
 176. Allungamento dei flessori del polso — arms, mobility
 177. Estensioni dei tricipiti da supino — arms
 178. Curl isometrico con elastico — arms
+
+179. Estensione ginocchio a terra — legs, core
+180. Sollevamento punte in piedi — legs, mobility
+181. Curl femorale in piedi — legs, mobility
+182. Adduzione sul fianco — legs, core
+183. Scivolata del tallone — legs, core
+184. Affondo statico alternato — legs, core
+185. Squat a posizione sfalsata — legs, core
+186. Squat cosacco controllato — legs, mobility
+187. Ponte a leva lunga — legs, core
+188. Ponte con piedi uniti — legs, core
+189. Ponte con passi dei talloni — legs, core
+190. Sollevamento gamba prona — legs, back_posture
+191. Apertura anca in quadrupedia — legs, core
+192. Squat con sollevamento talloni — legs, cardio
+193. Passo in affondo diagonale avanti — legs, mobility
+194. Sollevamento tallone monopodalico — legs, mobility
+195. Affondo indietro con ginocchio alto — legs, cardio,core
+196. Squat su una gamba assistito dal piede — legs, core,mobility
+197. Salto lungo con atterraggio stabile — legs, cardio
+198. Affondo con cambio in volo — legs, cardio
+199. Spinta diagonale delle braccia — chest_shoulders, arms
+200. Abbraccio isometrico delle braccia — chest_shoulders, arms
+201. Sollevamento a V in piedi — chest_shoulders, back_posture
+202. Rotazione interna auto-resistita — chest_shoulders, arms
+203. Plank con scapole protratte — chest_shoulders, core
+204. Push-up a presa larga sulle ginocchia — chest_shoulders, arms,core
+205. Press a terra automanuale — chest_shoulders, arms
+206. Delfino sulle ginocchia — chest_shoulders, core
+207. Push-up con appoggio sfalsato sulle ginocchia — chest_shoulders, arms
+208. Alzata laterale auto-resistita — chest_shoulders, arms
+209. Push-up a presa larga — chest_shoulders, arms,core
+210. Push-up con appoggio sfalsato — chest_shoulders, arms,core
+211. Push-up con rilascio mani — chest_shoulders, arms,core
+212. Push-up e rotazione a T — chest_shoulders, core,arms
+213. Delfino dinamico — chest_shoulders, core
+214. Depressione scapolare in piedi — back_posture, chest_shoulders
+215. Retrazione scapolare in quadrupedia — back_posture, core
+216. Estensione toracica prona a mani dietro nuca — back_posture, mobility
+217. Rotazione toracica prona — back_posture, mobility
+218. Scivolata scapolare a terra — back_posture, mobility
+219. Pulldown prono — back_posture, arms,chest_shoulders
+220. Rematore auto-resistito — back_posture, arms
+221. Estensione prona con braccia lungo i fianchi — back_posture, core
+222. Bird dog con gomito al ginocchio — back_posture, core
+223. Pressione gomiti a terra — back_posture, arms,core
+224. Trazioni immaginarie in ginocchio — back_posture, arms
+225. Estensione toracica in mezzo inginocchio — back_posture, mobility
+226. Retrazione scapole con braccia a cactus — back_posture, chest_shoulders
+227. Bird dog in plank — back_posture, core,chest_shoulders
+228. Tabletop inverso con passo — back_posture, core,legs
+229. Respirazione con retroversione del bacino — core, mobility
+230. Dead bug solo braccia — core, mobility
+231. Apertura ginocchio supina — core, legs
+232. Dead bug con gambe distese alternato — core, legs
+233. Plank laterale sulle ginocchia alternato — core, chest_shoulders
+234. Crunch a gambe verticali — core, legs
+235. Barca con estensione alternata — core, legs
+236. Plank con tocco avanti — core, chest_shoulders
+237. Crunch con braccia incrociate — core, back_posture
+238. V-up raccolto — core, legs
+239. Forbici verticali a terra — core, legs
+240. Plank a tre appoggi — core, chest_shoulders
+241. Bear plank con tocco ginocchio — core, chest_shoulders
+242. Plank laterale con rotazione — core, chest_shoulders
+243. Hollow rock controllato — core, legs
+244. Estensione dita contro resistenza manuale — arms, mobility
+245. Flessione polso auto-resistita — arms, mobility
+246. Estensione polso auto-resistita — arms, mobility
+247. Curl a martello auto-resistito — arms, chest_shoulders
+248. Curl inverso auto-resistito — arms, chest_shoulders
+249. Estensione tricipite auto-resistita sopra testa — arms, chest_shoulders
+250. Estensione tricipite in quadrupedia — arms, core,chest_shoulders
+251. Push-up diamante sulle ginocchia — arms, chest_shoulders,core
+252. Push-up diamante completo — arms, chest_shoulders,core
+253. Estensione tricipiti da plank — arms, chest_shoulders,core
+254. Passo avanti e indietro — cardio, legs
+255. Passo V aerobico — cardio, legs
+256. Tocco punta laterale con braccia alte — cardio, legs,chest_shoulders
+257. Gomito verso ginocchio opposto — cardio, core,legs
+258. Passo laterale con calcio indietro — cardio, legs
+259. Passo affondo e pugno — cardio, legs,arms
+260. Pugni ascendenti alternati — cardio, arms,core
+261. Marcia con braccia a croce — cardio, chest_shoulders,legs
+262. Tocco piede opposto in piedi — cardio, core,legs
+263. Corsa laterale con tocco a terra — cardio, legs,core
+264. Saltelli avanti e indietro — cardio, legs
+265. Saltelli a stella — cardio, legs,chest_shoulders
+266. Squat thrust — cardio, core,legs
+267. Corsa con cambi di direzione — cardio, legs
+268. Salto con rotazione di 90 gradi — cardio, legs,core
+269. Mobilità anca 90-90 — mobility, legs
+270. Rotazione toracica a libro aperto — mobility, back_posture
+271. Rock back in quadrupedia — mobility, legs,back_posture
+272. Allungamento ischiocrurali supino — mobility, legs
+273. Mobilità caviglia in mezzo inginocchio — mobility, legs
+274. Cerchi di anca in quadrupedia — mobility, legs
+275. Affondo basso con apertura toracica — mobility, back_posture,legs
+276. Transizione orso a squat — mobility, legs,core
+277. Equilibrio con raggiungimento a stella — mobility, legs,core
+278. Passaggio da cane a testa in giù a plank — mobility, chest_shoulders,core
