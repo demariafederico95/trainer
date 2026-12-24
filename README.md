@@ -1,6 +1,36 @@
 # TRAINER
 
-**Allenamenti a intervalli su misura, anche offline.** Scegli quanto tempo hai, quali zone allenare e quanto vuoi impegnarti. TRAINER compone una sequenza da un catalogo di 279 esercizi e ti guida con un timer, una foto e istruzioni brevi.
+**Scegli un obiettivo e TRAINER adatta l’allenamento mentre ti muovi.** A ogni intervallo può cambiare l’intensità del prossimo esercizio in base alle calorie stimate o alla frequenza cardiaca. Se i battiti salgono troppo, può anche concederti più tempo per recuperare.
+
+Scegli la durata, le zone del corpo e i livelli di impegno. TRAINER compone la sessione da un catalogo di **279 esercizi** con foto e istruzioni brevi, disponibili anche offline.
+
+## Come si adatta al tuo obiettivo
+
+Apri **Menu → Timer e BPM → Obiettivo e cardio**. Puoi seguire la sequenza programmata in modalità **Classico** oppure scegliere uno dei due obiettivi adattivi.
+
+### Calorie totali · kcal
+
+Imposta il consumo che vuoi raggiungere nella sessione. Prima di ogni intervallo, TRAINER stima quante calorie avrai accumulato alla fine del prossimo esercizio e le confronta con il tuo obiettivo in proporzione al tempo previsto.
+
+Per esempio, se punti a **200 kcal in 20 minuti**, al decimo minuto il riferimento è **100 kcal**. Se la previsione per quel momento è di 90 kcal, TRAINER cerca un esercizio più impegnativo. Se è di 110 kcal, ne cerca uno più leggero. Le piccole differenze entro 3 kcal non richiedono correzioni.
+
+Puoi usare questa modalità anche senza fascia cardio. La stima tiene conto del peso, del tipo di movimento e del tempo effettivo di lavoro e recupero.
+
+### Zona cardio · BPM
+
+Seleziona una delle **cinque zone** espresse in percentuale della frequenza cardiaca massima. Puoi inserire la tua FC massima o farla stimare dall’età. Con un segnale cardio valido, TRAINER confronta i battiti al minuto con la fascia scelta.
+
+- **Sotto la zona**, dopo almeno un minuto di lavoro effettivo, può proporti un esercizio più intenso se i battiti restano oltre 5 BPM sotto il limite inferiore.
+- **Sopra la zona**, può scegliere un movimento più leggero oppure allungare il recupero tra due esercizi della stessa serie fino a 10 secondi, riducendo di altrettanto il lavoro successivo.
+- **Oltre la soglia di pausa**, TRAINER interrompe il lavoro e mostra la pausa cardio. Puoi riprendere quando i battiti rientrano sotto la soglia.
+
+### Calorie e battiti insieme
+
+In **Calorie totali**, attiva **Usa anche la zona cardio**. Se sei sotto l’obiettivo calorico ma mancano solo 5 BPM al limite superiore della zona, TRAINER evita di aumentare l’intensità. Se il segnale viene meno, sospende gli adattamenti automatici finché non torna disponibile.
+
+Per le zone cardio 4 e 5, TRAINER evita gli aumenti automatici di intensità.
+
+Le sostituzioni rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
 ## Modalità Focus · 7.0.1
 
@@ -24,26 +54,6 @@ Schermate di prova con frequenza cardiaca simulata. Nell’app la barra delle ci
 Apri il sito dell’app in Safari e seleziona **Condividi → Aggiungi alla schermata Home**. Apri TRAINER dall’icona mentre sei online e attendi il caricamento iniziale. Per verificare la disponibilità offline, riapri l’app in modalità aereo. Lo schermo intero è disponibile nei browser compatibili.
 
 TRAINER usa l’italiano sui dispositivi impostati in italiano e l’inglese sulle altre lingue. Preferenze e storico sono locali. La cancellazione dei dati del sito può rimuoverli.
-
-## Sviluppo e test
-
-Servi la cartella principale con Python 3 e apri [localhost](http://localhost:8000/). Per l’installazione offline su un altro dispositivo usa HTTPS.
-
-```sh
-python3 -m http.server 8000
-```
-
-Per eseguire i test in un secondo terminale usa Node.js 22, senza installare pacchetti.
-
-```sh
-node --test tests/trainer.test.cjs
-```
-
-- [index.html](index.html) contiene interfaccia, logica, catalogo e foto incorporate.
-- [sw.js](sw.js) gestisce la cache offline. Aggiorna la versione della cache a ogni rilascio.
-- [manifest.webmanifest](manifest.webmanifest) e le icone nella radice configurano l’installazione.
-- [Guida tecnica](docs/LEGGIMI.txt) e [inventario delle immagini](docs/STATO-IMMAGINI.txt) documentano stime, funzioni e materiali.
-- [Test funzionali](tests/trainer.test.cjs) verificano la logica con un orologio controllato.
 
 ## Uso e limiti
 
