@@ -38,7 +38,7 @@ TRAINER ricontrolla la proposta alla fine del conto alla rovescia e quando inizi
 
 Le sostituzioni automatiche rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
-## Modalità Focus · 7.0.5
+## Modalità Focus · 7.0.6
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |

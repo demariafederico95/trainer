@@ -482,3 +482,17 @@ test('Adaptive sessions complete on schedule and retain filters with changing BP
     `);
   }
 });
+
+test('Compact Home keeps the list, preparation, Focus photos and final summary',()=>{
+  assert(!page.includes('id="demoImg"'));
+  boot()(`
+    assert($('sessionMessage').hidden);
+    assert.equal($('exerciseList').children.length,session.length);
+    click('startPauseBtn');assert.equal($('prepPhoto').src,preparation.first.media);
+    click('prepNow');assert.equal($('fPhoto').src,session[0].media);
+    jump();assert.equal(phase,'rest');assert.equal($('fPhoto').src,session[1].media);
+    jump(now+plannedSeconds()*1000);assert.equal(phase,'done');
+    assert(!$('sessionMessage').hidden);assert($('exerciseTitle').textContent);
+    reset();assert($('sessionMessage').hidden);
+  `);
+});
