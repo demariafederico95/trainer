@@ -1,6 +1,24 @@
-TRAINER 6.9.6 · 279 esercizi con fotografie statiche
+TRAINER 6.9.7 · 279 esercizi con fotografie statiche
 
 Il timer mostra le kcal accumulate. Sotto i comandi trovi solo il totale stimato per la sessione.
+
+Stime energetiche della versione 6.9.7
+Ogni esercizio contiene un valore MET, una famiglia di movimento (kind) e il codice dell’attività di riferimento (metRef). Fonte dei valori di base, 2024 Adult Compendium of Physical Activities, https://pacompendium.com/ . Le corrispondenze con i 279 esercizi sono scelte di TRAINER per analogia. Il Compendium non ha validato l’app. Diverse varianti possono condividere il valore. Le calorie totali comprendono il metabolismo a riposo e possono differire dalle calorie attive indicate da altri dispositivi.
+La previsione usa la serie programmata e i recuperi previsti. Il contatore usa il lavoro e il recupero effettivi. Le pause manuali e cardio sono escluse. Le calorie si ottengono moltiplicando i MET-secondi per 3,5 e il peso in kg e dividendo per 12000. L’app usa 70 kg solo in assenza del peso.
+Per il recupero TRAINER usa una stima sperimentale indipendente dalla tabella. Parte da 1,5 MET più una quota della differenza positiva tra i MET precedenti e 1,5. La quota vale 30% per cardio, 22% per forza, 15% per isometria, 8% per mobilità. Viene ridotta proporzionalmente sotto 30 secondi di lavoro effettivo e decade esponenzialmente con costante di 30 secondi. Non è una misura clinica del consumo post-esercizio. Le vecchie sessioni restano invariate.
+
+Profilo facoltativo per la stima FC
+Menu → Timer e BPM → Fascia e profilo cardiaco → Calibrazione calorie personale.
+Serve un modello individuale già validato esternamente per lo stesso protocollo tramite calorimetria indiretta. Un semplice cardiofrequenzimetro o il profilo di apprendimento degli esercizi non costituiscono tale modello. TRAINER non fornisce modelli clinici né certifica il file. Non usare dati di altre persone. Il profilo resta in memoria fino alla rimozione o al ricaricamento e non entra nel backup.
+Il JSON deve avere version 1, method "indirect-calorimetry", validated true, reference come riferimento alla validazione, kg come peso numerico e models come elenco. Ogni modello contiene exercise (nome italiano esatto), seconds (secondi di lavoro), precedingRest (secondi di recupero precedente, zero al primo intervallo), low e high (estremi FC media in BPM), lowMet e highMet (MET ai due estremi). Sono ammessi solo modelli lineari crescenti convalidati per la media temporale della FC sull’intero intervallo cardio, nel contesto d’uso previsto. Non includere nome, referti o dati identificativi.
+Si applica l’interpolazione lineare solo a intervallo concluso, con peso esplicito corrispondente e segnale continuo entro i limiti del modello sulla FC media. Non si estrapola. In caso di dati mancanti, pause, salti o profilo incompatibile rimane la stima MET. La correzione non modifica direttamente l’intensità, la previsione iniziale o i recuperi.
+
+English · Energy estimates
+Each exercise uses a MET value assigned by analogy to an activity in the 2024 Adult Compendium of Physical Activities, https://pacompendium.com/ . Recovery is a separate experimental TRAINER estimate based on exercise type, duration and intensity. Gross energy estimates include resting metabolism. No clinical accuracy is claimed.
+Optional local JSON files must contain a personal linear model already validated by indirect calorimetry for the exact cardio protocol. The app checks file structure only. It cannot certify validation. Fields are version (1), method ("indirect-calorimetry"), validated (true), reference (validation record), kg and models. Each model needs exercise (original Italian name), seconds, precedingRest in seconds, low/high (mean heart rate bounds in BPM), and lowMet/highMet (corresponding MET values). Use only for the intended individual and protocol. Corrections apply after uninterrupted matching cardio intervals with a valid signal. No extrapolation. Files stay in memory until removed or reloaded.
+
+Servizi e dati
+TRAINER è un progetto indipendente. Strava è citato per indicare la destinazione facoltativa di un file caricato manualmente. Il riferimento Garmin nel TCX identifica lo schema XML. Nessun collegamento diretto ad Apple Salute. La condivisione usa la funzione del dispositivo. I dati del diario sono nel browser. File e backup esportati vanno protetti. I servizi di hosting, sintesi vocale e condivisione dipendono anche dal dispositivo e dai fornitori scelti.
 
 Novità della versione 6.9.4
 • Quando manca il peso, le calorie sono stimate su 70 kg. Inserisci il peso in Menu → Timer e BPM per sostituire la stima.

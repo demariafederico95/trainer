@@ -235,3 +235,53 @@ test('Compact workout estimate stays distinct from accrued kcal', () => {
     `);
   }
 });
+
+test('Catalog MET assignments and recovery are independent of tick frequency', () => {
+ boot()(`
+  assert.equal(exercises.length,279);
+  assert(exercises.every(e=>Number.isFinite(met(e))&&met(e)>0&&/^02[0-9]{3}$/.test(e.metRef)));
+  assert.equal(new Set(exercises.map(e=>e.kind)).size,4);
+  const rope=exercises[95], plank=exercises[56], stretch=exercises[81];
+  assert(met(rope)>met(plank)&&met(plank)>met(stretch));
+  assert(recoveryEnergy(rope,30,10)>recoveryEnergy(plank,30,10));
+  assert(recoveryEnergy(rope,30,10)>recoveryEnergy(rope,5,10));
+  assert.equal(recoveryEnergy(rope,0,10),15);
+  for(const minutes of [6,9,17,20,80]){
+   planningChange({totalMinutes:minutes});
+   const expected=plannedEnergy();
+   start();
+   while(running)jump(Math.min(deadline,now+3531));
+   assert(Math.abs(expected-metSeconds)<1e-6);
+   assert.equal(history[0].kcal,Math.round(rawKcal(expected)));
+   reset();
+  }
+  start();skip();assert.equal(phase,'rest');
+  jump(now+2000);assert.equal(metSeconds,3);start();
+  const savedEnergy=metSeconds;jump(now+30000);assert.equal(metSeconds,savedEnergy);
+ `);
+});
+
+test('Personal HR profile only adjusts matching complete cardio intervals with fresh samples', () => {
+ boot()(`
+  const e=exercises[79];
+  const model={exercise:e.name,seconds:30,precedingRest:0,low:110,high:150,lowMet:5,highMet:8};
+  const data={version:1,method:'indirect-calorimetry',validated:true,reference:'synthetic test only',kg:70,models:[model]};
+  assert(validProfile(data));assert(!validProfile({...data,validated:false}));
+  assert(!validProfile({...data,models:[{...model,exercise:exercises[56].name}]}));
+  for(const scenario of ['normal','missing','outside','skipped','paused','wrongWeight','wrongRest','absent']){
+   reset();hrSamples=[];session[0]=e;
+   weight=scenario==='wrongWeight'?0:70;
+   model.precedingRest=scenario==='wrongRest'?10:0;
+   profile=scenario==='absent'?null:data;start();
+   for(let i=0;i<30;i++){
+    if(scenario!=='missing'||i<5)ingestHR(scenario==='outside'?170:130);
+    if(i===5&&scenario==='paused'){start();start()}
+    if(i===20&&scenario==='skipped'){skip();break}
+    jump(now+1000);
+   }
+   assert.equal(correctedIntervals,scenario==='normal'?1:0,scenario);
+   if(scenario==='normal')assert.equal(calibrationDelta,(6.5-met(e))*30);
+   else assert.equal(calibrationDelta,0);
+  }
+ `);
+});
