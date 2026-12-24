@@ -1,4 +1,14 @@
-TRAINER 6.9.3 · 279 esercizi con fotografie statiche
+TRAINER 6.9.5 · 279 esercizi con fotografie statiche
+
+Il timer mostra le kcal accumulate. Sotto i comandi trovi il totale stimato per la sessione e le kcal del singolo intervallo di lavoro. Durante il recupero compare la stima del prossimo esercizio.
+
+Novità della versione 6.9.4
+• Quando manca il peso, le calorie sono stimate su 70 kg. Inserisci il peso in Menu → Timer e BPM per sostituire la stima.
+• Italiano sui dispositivi in italiano, inglese nelle altre lingue. La lingua viene rilevata a ogni apertura.
+• Apri una prima volta online tramite HTTPS e attendi «Disponibile offline» nel menu. Allenamenti, foto, diario e traduzioni sono locali. Per la voce offline occorre una voce di sistema già installata. I servizi esterni richiedono internet.
+
+English quick start
+Open the app online over HTTPS and wait for “Ready offline” in Menu. Workouts, photos, translations and your log then work offline. Voice cues require an installed system voice. Online services require a connection. With no weight recorded the app uses 70 kg for calorie estimates. Enter your own weight under Menu → Timer & HR.
 
 Novità della versione 6.9.3
 • Avvia, Salta e Reset sono subito sotto il timer. Durante la sessione i filtri rapidi si spostano sotto la scheda per dare più spazio alla foto. Il menu resta accessibile in alto.

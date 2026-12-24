@@ -25,7 +25,7 @@ function element() {
   };
 }
 
-function boot(saved = {}, storageFull = false) {
+function boot(saved = {}, storageFull = false, language = 'it-IT') {
   const elements = new Map();
   for (const [tag, id] of page.matchAll(/<[^<>]+\bid="([^"]+)"[^<>]*>/g)) {
     assert(!elements.has(id), 'Duplicate ID ' + id);
@@ -37,7 +37,7 @@ function boot(saved = {}, storageFull = false) {
   }
   const main = element();
   const context = vm.createContext({
-    assert, navigator: {}, setInterval() {}, confirm: () => false, alert() {},
+    assert, navigator: {language}, setInterval() {}, confirm: () => false, alert() {},
     window: { scrollTo() {} },
     localStorage: {
       getItem: key => saved[key] ?? null,
@@ -184,4 +184,55 @@ test('A damaged collection or a full store does not block the timer', () => {
     start();jump(now+plannedSeconds()*1000);
     assert.equal(phase,'done');assert.equal(history.length,1);
   `);
+});
+
+test('Weight fallback and kcal target with no saved weight', () => {
+  boot()(`
+    assert.equal($('weightInput').value,'');
+    assert.equal(rawKcal(12000),245);
+    assert(!$('kcalMetric').hidden);
+    $('weightInput').value='80';$('weightInput').onchange();
+    assert.equal(rawKcal(12000),280);
+    $('weightInput').value='';$('weightInput').onchange();
+    assert.equal(rawKcal(12000),245);
+    settings.targetMode='kcal';start();assert(running);
+    jump(now+plannedSeconds()*1000);
+    assert(history[0].kcal>0 && history[0].referenceKg===70 && history[0].estimatedWeight);
+  `);
+});
+
+test('Device language, offline exercise titles and stable favorite keys', () => {
+  const saved = {};
+  boot(saved,false,'it-CH')("assert(!EN); toggleFavorite(exercises[1])");
+  for (const locale of ['en-US','fr-FR','de','es-MX']) {
+    boot(saved,false,locale)(`
+      assert(EN && favorites.has(exercises[1].name));
+      assert.equal(exercises[1].title,'Alternating lunges');
+      assert.equal(exercises.length,279);
+      assert(exercises.every((e,i)=>e.title===englishMoves[i][0]&&e.desc===englishMoves[i][1]));
+      assert.equal($('startPauseBtn').textContent,'Start');
+      assert.equal(areaLabel('Braccia + Cardio'),'Arms + Cardio');
+      assert.equal($('exerciseTitle').textContent,session[0].title);
+    `);
+  }
+  boot(saved,false,'it')("assert(!EN && favorites.has('Affondi alternati'));assert.equal(exercises[1].title,'Affondi alternati')");
+});
+
+test('Workout estimate and individual work interval are distinct from accrued kcal', () => {
+  for (const language of ['it-IT','en-US']) {
+    boot({},false,language)(`
+      const expected = e => rawKcal(met(e)*work).toFixed(1);
+      const interval = () => $('intervalEstimate').textContent.replace(',','.');
+      assert(interval().includes(expected(session[0])+' kcal'));
+      assert.equal(Number($('kcalActual').textContent),0);
+      const total=Number($('kcalTotal').textContent);
+      assert(total>Number(expected(session[0])));
+      $('weightInput').value=90;$('weightInput').onchange();
+      assert(Number($('kcalTotal').textContent)>total);
+      start();jump();
+      assert(phase==='rest'&&interval().includes(expected(session[1])+' kcal'));
+      assert(Number($('kcalActual').textContent)>0);
+      jump(now+plannedSeconds()*1000);assert($('forecast').hidden);
+    `);
+  }
 });
