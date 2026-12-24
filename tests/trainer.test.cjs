@@ -218,19 +218,18 @@ test('Device language, offline exercise titles and stable favorite keys', () => 
   boot(saved,false,'it')("assert(!EN && favorites.has('Affondi alternati'));assert.equal(exercises[1].title,'Affondi alternati')");
 });
 
-test('Workout estimate and individual work interval are distinct from accrued kcal', () => {
+test('Compact workout estimate stays distinct from accrued kcal', () => {
   for (const language of ['it-IT','en-US']) {
     boot({},false,language)(`
       const expected = e => rawKcal(met(e)*work).toFixed(1);
-      const interval = () => $('intervalEstimate').textContent.replace(',','.');
-      assert(interval().includes(expected(session[0])+' kcal'));
+      assert.equal($('intervalEstimate'),undefined);
       assert.equal(Number($('kcalActual').textContent),0);
       const total=Number($('kcalTotal').textContent);
       assert(total>Number(expected(session[0])));
       $('weightInput').value=90;$('weightInput').onchange();
       assert(Number($('kcalTotal').textContent)>total);
       start();jump();
-      assert(phase==='rest'&&interval().includes(expected(session[1])+' kcal'));
+      assert(phase==='rest' && !$('forecast').hidden);
       assert(Number($('kcalActual').textContent)>0);
       jump(now+plannedSeconds()*1000);assert($('forecast').hidden);
     `);

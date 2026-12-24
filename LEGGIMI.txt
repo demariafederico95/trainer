@@ -1,6 +1,6 @@
-TRAINER 6.9.5 · 279 esercizi con fotografie statiche
+TRAINER 6.9.6 · 279 esercizi con fotografie statiche
 
-Il timer mostra le kcal accumulate. Sotto i comandi trovi il totale stimato per la sessione e le kcal del singolo intervallo di lavoro. Durante il recupero compare la stima del prossimo esercizio.
+Il timer mostra le kcal accumulate. Sotto i comandi trovi solo il totale stimato per la sessione.
 
 Novità della versione 6.9.4
 • Quando manca il peso, le calorie sono stimate su 70 kg. Inserisci il peso in Menu → Timer e BPM per sostituire la stima.
