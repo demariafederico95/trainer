@@ -1,4 +1,4 @@
-279 foto statiche generate, indicative e non validate da un professionista.
+311 foto statiche generate, indicative e non validate da un professionista.
 0. Squat — legs, core
 1. Affondi alternati — legs, core, cardio
 2. Ponte glutei — legs, core
@@ -279,3 +279,35 @@
 276. Transizione orso a squat — mobility, legs,core
 277. Equilibrio con raggiungimento a stella — mobility, legs,core
 278. Passaggio da cane a testa in giù a plank — mobility, chest_shoulders,core
+279. Affondo indietro con braccia alte — legs, core, mobility
+280. Squat sumo a impulsi — legs, core
+281. Pistol squat alternato — legs, core, mobility
+282. Affondo laterale con tocco a terra — legs, mobility, core
+283. Guerriero III in equilibrio — mobility, back_posture, legs
+284. Tenuta laterale gomito e ginocchio — core, mobility, legs
+285. Doppio calcio frontale in equilibrio — cardio, legs, core
+286. Balzi da velocista — cardio, legs, core
+287. Squat con raffica di pugni — cardio, arms, legs
+288. Calcio laterale con rientro in squat — legs, cardio, core
+289. Mulino a gambe larghe — mobility, back_posture, core
+290. Affondo con allungo diagonale — mobility, legs, back_posture
+291. Piccoli cerchi a palmi in su — chest_shoulders, arms, back_posture
+292. Pressione dei palmi sopra la testa — chest_shoulders, arms
+293. Spinta tricipiti contro il palmo — arms, chest_shoulders
+294. Taglio diagonale a mani unite — core, back_posture, arms
+295. Push-up Spiderman — arms, chest_shoulders, core
+296. Push-up arciere — chest_shoulders, arms, core
+297. Passo del corridore da plank — mobility, legs, core
+298. Plank a V con tocco caviglia — chest_shoulders, core, mobility
+299. Superman completo in tenuta — back_posture, core, legs
+300. Sollevamento prono con mani unite — back_posture, chest_shoulders
+301. Plank con oscillazione avanti e indietro — core, arms, chest_shoulders
+302. Tavolo inverso monopodalico in tenuta — back_posture, legs, arms
+303. Plank laterale a stella — core, legs, chest_shoulders
+304. Plank su un avambraccio con allungo — arms, core, chest_shoulders
+305. V-up a gambe tese — core, legs
+306. Ponte monopodalico con gamba verticale — legs, core, back_posture
+307. Camminata dell’orso avanti e indietro — cardio, core, arms
+308. Push-up stretto lento sulle ginocchia — arms, chest_shoulders, core
+309. Estensione prona con sollevamento gambe — back_posture, legs, core
+310. Granchio con tocco del piede — core, arms, back_posture

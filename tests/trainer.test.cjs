@@ -94,11 +94,11 @@ test('Both planning modes keep the elapsed time and the series limits', () => {
 
 test('Catalog, multiselect, chair and wall, recent history and body balance', () => {
   boot()(`
-    assert.equal(pool('full').length,279);
+    assert.equal(pool('full').length,311);
     assert.equal($('zoneList').children.length,0);
     click('bodyweightQuick');
     const items = pool('full');
-    assert.equal(items.length,245);
+    assert.equal(items.length,277);
     assert(items.some(e => e.support==='wall') && items.some(e => e.equipment==='chair'));
     assert(items.every(e => gearFor(e).every(k=>k==='chair') && e.support!=='stable'));
     for (let i=0; i<100; i++) {
@@ -209,7 +209,7 @@ test('Device language, offline exercise titles and stable favorite keys', () => 
     boot(saved,false,locale)(`
       assert(EN && favorites.has(exercises[1].name));
       assert.equal(exercises[1].title,'Alternating lunges');
-      assert.equal(exercises.length,279);
+      assert.equal(exercises.length,311);
       assert(exercises.every((e,i)=>e.title===englishMoves[i][0]&&e.desc===englishMoves[i][1]));
       assert.equal($('startPauseBtn').textContent,'Start');
       assert.equal(areaLabel('Braccia + Cardio'),'Arms + Cardio');
@@ -239,7 +239,7 @@ test('Compact workout estimate stays distinct from accrued kcal', () => {
 
 test('Catalog MET assignments and recovery are independent of tick frequency', () => {
  boot()(`
-  assert.equal(exercises.length,279);
+  assert.equal(exercises.length,311);
   assert(exercises.every(e=>Number.isFinite(met(e))&&met(e)>0&&/^02[0-9]{3}$/.test(e.metRef)));
   assert.equal(new Set(exercises.map(e=>e.kind)).size,4);
   const rope=exercises[95], plank=exercises[56], stretch=exercises[81];
@@ -455,7 +455,7 @@ test('Release metadata, offline resources and localized data stay aligned',()=>{
   }
   boot()(`
     assert.equal(exercises.length,englishMoves.length);
-    assert.equal(new Set(exercises.map(x=>x.name)).size,279);
+    assert.equal(new Set(exercises.map(x=>x.name)).size,311);
     for(const [name,desc] of englishMoves)assert(name&&desc);
   `);
 });
@@ -494,5 +494,29 @@ test('Compact Home keeps the list, preparation, Focus photos and final summary',
     jump(now+plannedSeconds()*1000);assert.equal(phase,'done');
     assert(!$('sessionMessage').hidden);assert($('exerciseTitle').textContent);
     reset();assert($('sessionMessage').hidden);
+  `);
+});
+
+test('New bodyweight movements work without supports in both languages and effort filters',()=>{
+  for(const lang of ['it-IT','en-US'])boot({},false,lang)(`
+    bodyweightOnly=true;
+    const added=exercises.slice(279);
+    assert.equal(added.length,32);
+    assert.equal(new Set(exercises.map(x=>x.media)).size,311);
+    assert.equal(new Set(exercises.map(x=>x.title)).size,311);
+    for(const level of ['medium','high']){
+      effort=level;
+      const usable=pool('full');
+      assert.equal(usable.length,level==='medium'?117:63);
+      assert.equal(usable.filter(e=>added.includes(e)).length,16);
+      for(const e of added.filter(e=>e.effort===level)){
+        assert(!e.support&&!gearFor(e).length&&e.title&&e.desc);
+        assert(e.media.startsWith('data:image/webp;base64,'));
+        assert(pool(e.area).includes(e));
+      }
+    }
+    effort='medium|high';load('full');
+    assert.equal(pool('full').length,180);
+    assert.equal(new Set(generate(pool('full'), 'full',7).map(e=>e.area)).size,7);
   `);
 });

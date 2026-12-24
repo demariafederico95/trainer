@@ -4,7 +4,9 @@
 
 **Scegli un obiettivo e TRAINER adatta l’allenamento mentre ti muovi.** A ogni intervallo può cambiare l’intensità del prossimo esercizio in base alle calorie stimate o alla frequenza cardiaca. Se i battiti salgono troppo, può anche concederti più tempo per recuperare.
 
-Scegli la durata, le zone del corpo e i livelli di impegno. TRAINER compone la sessione da un catalogo di **279 esercizi** con foto e istruzioni brevi, disponibili anche offline.
+Scegli la durata, le zone del corpo e i livelli di impegno. TRAINER compone la sessione da un catalogo di **311 esercizi** con foto e istruzioni brevi, disponibili anche offline.
+
+Con **Senza attrezzatura** puoi scegliere fra 277 esercizi, di cui 117 di impegno medio e 63 alto. I 32 nuovi movimenti si eseguono senza attrezzi, pareti o sedie.
 
 ## Come si adatta al tuo obiettivo
 
@@ -38,7 +40,7 @@ TRAINER ricontrolla la proposta alla fine del conto alla rovescia e quando inizi
 
 Le sostituzioni automatiche rispettano i filtri scelti e cambiano l’impegno di un livello alla volta. Se manca un’alternativa compatibile, resta l’esercizio previsto. Selezionare più livelli, per esempio **Medio + Alto**, offre più possibilità di adattamento. Gli obiettivi guidano la sessione e il loro raggiungimento dipende anche dalla durata e dalla risposta individuale.
 
-## Modalità Focus · 7.0.6
+## Modalità Focus · 7.0.7
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |
