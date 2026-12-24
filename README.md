@@ -2,11 +2,13 @@
 
 **Allenamenti a intervalli su misura, anche offline.** Scegli quanto tempo hai, quali zone allenare e quanto vuoi impegnarti. TRAINER compone una sequenza da un catalogo di 279 esercizi e ti guida con un timer, una foto e istruzioni brevi.
 
-## Modalità Focus · 7.0
+## Modalità Focus · 7.0.1
 
 | Durante il lavoro | Durante il recupero |
 | --- | --- |
 | ![Timer dello squat sumo con avanzamento della serie](docs/lavoro.png) | ![Conto alla rovescia e anteprima dell’esercizio successivo](docs/recupero.png) |
+
+All’avvio, il timer entra in primo piano e la foto compare con una breve dissolvenza. La transizione rispetta la preferenza di sistema per il movimento ridotto e non si ripete alla ripresa.
 
 Schermate di prova con frequenza cardiaca simulata. Nell’app la barra delle cinque zone richiede un segnale valido e una frequenza massima disponibile.
 

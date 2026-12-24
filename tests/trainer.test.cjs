@@ -335,3 +335,18 @@ test('Focus displays cardio hold and hides stale readings', () => {
     now+=21000;focusTick();assert($('fSensor').hidden);
   `);
 });
+
+test('Focus entrance only runs on a fresh start with motion allowed', () => {
+  boot()(`
+    let motion=true, animations=[];
+    window.matchMedia=query=>({matches:motion&&query==='(prefers-reduced-motion: no-preference)'});
+    for(const id of ['focusView','fClock','fTitle','fPhoto','fSteps']){
+      $(id).animate=(_,options)=>animations.push(options.duration+options.delay);
+    }
+    start();assert.equal(animations.length,5);assert(Math.max(...animations)<=410);
+    assert.equal(deadline-now,workNow*1000);
+    click('fPause');click('fPause');jump();assert.equal(animations.length,5);
+    reset();motion=false;start();assert.equal(animations.length,5);assert(running);
+    reset();motion=true;start();assert.equal(animations.length,10);
+  `);
+});
